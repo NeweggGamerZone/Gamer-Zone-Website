@@ -559,7 +559,8 @@
       "blurb": "A Street Fighter 6 tournament hosted with local organizer Bracket Demons LLC. Bracket play open to all skill levels.",
       "featured": true,
       "reservation": false,
-      "accent": "#FF2E97"
+      "accent": "#FF2E97",
+      "startgg": "https://www.start.gg/tournament/rumble-at-newegg-2v2-holiday-edition"
     },
     {
       "id": "ablergamer-charity-event-2026-12-12",
