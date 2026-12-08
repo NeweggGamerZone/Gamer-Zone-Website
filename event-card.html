@@ -543,9 +543,9 @@
   body[data-event^="power-up"] #card .ll-prize-section{margin-top:26px}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-top[hidden]{display:none!important}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row{display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:1}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-plate-row{display:flex;justify-content:center;align-items:center;gap:24px}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-plate-row{display:flex;justify-content:center;align-items:center;gap:24px;margin-top:24px;position:relative;z-index:1}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row .brand-row{margin:0;flex:none}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row .nlogo-img{height:158px}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row .nlogo-img{height:164px}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-plate{flex:none;height:92px;box-sizing:border-box;padding:0 22px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:none}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-plate img{max-width:100%;max-height:54px;width:auto;height:auto;object-fit:contain;display:block}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -724,7 +724,7 @@
       <div class="bg-photo" style="background-image:url('${bgUrl}')" aria-hidden="true"></div>
       <div class="bg-scrim" aria-hidden="true"></div>
       <div class="content ll-content">
-        ${ev.logoRow ? `<div class="ll-logo-row">${brandRowHTML}<div class="ll-plate-row">${ev.logoRow.map(l => `<span class="ll-logo-plate" style="width:${l.w || 220}px"><img src="${esc(l.src)}" alt="${esc(l.alt || '')}"></span>`).join('')}</div></div>` : ''}
+        ${ev.logoRow ? `<div class="ll-logo-row">${brandRowHTML}</div>` : ''}
         <div class="ll-top"${ev.logoRow ? ' hidden' : ''}>
           <div class="ll-text">
             ${brandRowHTML}
@@ -743,6 +743,7 @@
         ${ev.featuredPrize ? `<div class="prize-table ll-prize-table ll-feature-table">${prizeTile(ev.prizes[0])}</div><div class="prize-table ll-prize-table ll-rest-table">${ev.prizes.slice(1).map(prizeTile).join('')}</div>` : `<div class="prize-table ll-prize-table">${ev.prizes.map(prizeTile).join('')}</div>`}
         ${ev.bonusPrizes ? `<div class="prize-heading ll-bonus-heading">${esc(ev.bonusPrizes.heading)}</div><div class="prize-table ll-prize-table ll-bonus-table">${ev.bonusPrizes.amounts.map((a, i) => `<div class="prize-row ll-mini"><span class="amt">$${a}</span><span class="place-label">${ord(i + 1)} Place</span></div>`).join('')}</div>` : ''}
       </div>
+      ${ev.logoRow ? `<div class="ll-plate-row">${ev.logoRow.map(l => `<span class="ll-logo-plate" style="width:${l.w || 220}px"><img src="${esc(l.src)}" alt="${esc(l.alt || '')}"></span>`).join('')}</div>` : ''}
       ${ev.thanks ? `<div class="ll-thanks">${esc(ev.thanks)}</div>` : ''}
       <div class="footer-line ll-footer">${esc(ev.footerLine || 'Free to enter the Zone · Walk-ins welcome')}</div>`;
   } else {
