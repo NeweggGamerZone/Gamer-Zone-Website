@@ -530,6 +530,29 @@
   body[data-event^="black-friday"] #card .ll-meta-below .cd-meta{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;padding:10px 30px;border-radius:16px;background:rgba(8,10,16,.72);border:1px solid rgba(255,255,255,.2);border-bottom:3px solid var(--ne-orange)}
   body[data-event^="black-friday"] #card .cd-meta-item .ic{width:46px;height:46px}
   body[data-event^="black-friday"] #card .ll-prize-section{margin-top:30px}
+  /* Power Up For Good (AbleGamers charity stream) card: a centered row of four logos (Gamer Zone + AbleGamers + sponsors SEGA & Likewize) replaces the logo/tag block; title/subtitle centered beneath; date/time strip; 2x2 perk tiles. Same scrim/tile/strip treatment as the Black Friday card (pixel-verified contrast). */
+  body[data-event^="power-up"] #card .bg-scrim{background:linear-gradient(135deg,rgba(6,7,8,.9) 0%,rgba(6,7,8,.8) 40%,rgba(6,7,8,.7) 70%,rgba(6,7,8,.78) 100%)}
+  body[data-event^="power-up"] #card .ll-prize-table .prize-row{background:rgba(8,10,16,.80);border-color:rgba(255,255,255,.30)}
+  body[data-event^="power-up"] #card .cd-meta-item{font-size:46px}
+  body[data-event^="power-up"] #card .ll-meta-below{margin-top:40px}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block{text-align:center;margin-top:40px}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block h1{font-size:76px;line-height:1.05;margin:0;white-space:nowrap}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block .cd-sub{font-size:28px;margin:12px 0 0;text-align:center}
+  body[data-event^="power-up"] #card .ll-meta-below .cd-meta{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;padding:10px 30px;border-radius:16px;background:rgba(8,10,16,.72);border:1px solid rgba(255,255,255,.2);border-bottom:3px solid var(--ne-orange)}
+  body[data-event^="power-up"] #card .cd-meta-item .ic{width:46px;height:46px}
+  body[data-event^="power-up"] #card .ll-prize-section{margin-top:44px}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-top[hidden]{display:none!important}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row{display:flex;justify-content:center;align-items:center;gap:22px;position:relative;z-index:1;transform:translateX(-5px)}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row .brand-row{margin:0;flex:none}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row .nlogo-img{height:150px}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-plate{flex:none;height:120px;box-sizing:border-box;padding:0 22px;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-plate img{max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain;display:block}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table .prize-row{flex-direction:row;justify-content:flex-start;align-items:center;gap:22px;min-height:152px;padding:20px 26px;text-align:left;background:rgba(8,10,16,.80);border-color:rgba(255,255,255,.30)}
+  body[data-event^="power-up"] #card .ll-prize-table .prize-row .ic.prize-icon{width:64px;height:64px;margin:0;flex:none}
+  body[data-event^="power-up"] #card .ll-prize-table .prize-row .prize-label-only{font-size:33px;line-height:1.18;text-align:left}
+  body[data-event^="power-up"] #card .ll-thanks{margin-top:26px;text-align:center;font-size:30px;font-weight:700;color:#fff;position:relative;z-index:1}
+
   /* GTA6 art is a tall portrait cutout (~0.63:1); the shared 460px height left it tiny and the card top-heavy, so it is sized up to fill the card. */
   body:not(.fmt-horizontal)[data-event^="gta6"] #card .decor-img-inline{height:600px;top:0;border-radius:22px;border:2px solid rgba(255,255,255,.28);box-shadow:0 18px 44px rgba(0,0,0,.6)}
   #card .prize-row-label .prize-icon-emoji{font-size:34px;line-height:40px;margin-bottom:8px}
@@ -683,7 +706,8 @@
       <div class="bg-photo" style="background-image:url('${bgUrl}')" aria-hidden="true"></div>
       <div class="bg-scrim" aria-hidden="true"></div>
       <div class="content ll-content">
-        <div class="ll-top">
+        ${ev.logoRow ? `<div class="ll-logo-row">${brandRowHTML}${ev.logoRow.map(l => `<span class="ll-logo-plate" style="width:${l.w || 220}px"><img src="${esc(l.src)}" alt="${esc(l.alt || '')}"></span>`).join('')}</div>` : ''}
+        <div class="ll-top"${ev.logoRow ? ' hidden' : ''}>
           <div class="ll-text">
             ${brandRowHTML}
             ${tagHTML}
@@ -701,6 +725,7 @@
         ${ev.featuredPrize ? `<div class="prize-table ll-prize-table ll-feature-table">${prizeTile(ev.prizes[0])}</div><div class="prize-table ll-prize-table ll-rest-table">${ev.prizes.slice(1).map(prizeTile).join('')}</div>` : `<div class="prize-table ll-prize-table">${ev.prizes.map(prizeTile).join('')}</div>`}
         ${ev.bonusPrizes ? `<div class="prize-heading ll-bonus-heading">${esc(ev.bonusPrizes.heading)}</div><div class="prize-table ll-prize-table ll-bonus-table">${ev.bonusPrizes.amounts.map((a, i) => `<div class="prize-row ll-mini"><span class="amt">$${a}</span><span class="place-label">${ord(i + 1)} Place</span></div>`).join('')}</div>` : ''}
       </div>
+      ${ev.thanks ? `<div class="ll-thanks">${esc(ev.thanks)}</div>` : ''}
       <div class="footer-line ll-footer">Free to enter the Zone · Walk-ins welcome</div>`;
   } else {
     card.innerHTML = `

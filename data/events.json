@@ -563,16 +563,58 @@
       "startgg": "https://www.start.gg/tournament/rumble-at-newegg-2v2-holiday-edition"
     },
     {
-      "id": "ablergamer-charity-event-2026-12-12",
-      "title": "AblerGamer Charity Event",
-      "subtitle": "A livestream charity event with AblerGamer, open to influencers and the public.",
+      "id": "power-up-for-good-2026-12-12",
+      "title": "Power Up For Good",
+      "subtitle": "A 12-hour AbleGamers charity stream, live at the Newegg Gamer Zone.",
       "date": "2026-12-12",
-      "time": "9:00 AM to 9:00 PM",
+      "time": "10:00 AM to 7:00 PM",
       "type": "major",
-      "blurb": "A charity livestream event with AblerGamer, running 9 AM to 9 PM, open to influencers and public guests.",
+      "blurb": "Power Up For Good: a 12-hour AbleGamers charity livestream with an in-person party at the Newegg Gamer Zone from 10 AM to 7 PM. Giveaways throughout the day (starting around 12 PM) plus on-stream giveaways, lunch and dinner provided, games, streamers, the latest gear, and the AbleGamers livestream in person. Thank you to our sponsors, SEGA and Likewize!",
       "featured": true,
       "reservation": false,
-      "accent": "#FFC400"
+      "accent": "#FFC400",
+      "tagLabel": "AbleGamers Charity Stream",
+      "labelLayout": true,
+      "metaBelow": true,
+      "titleBelow": true,
+      "image": "assets/calendar/BGAssets/tournament-major-bg-blurred.jpg",
+      "prizeHeading": "What to Expect",
+      "logoRow": [
+        {
+          "src": "assets/calendar/LineupAssets/AbleGamers-logo.png",
+          "alt": "AbleGamers",
+          "w": 270
+        },
+        {
+          "src": "assets/calendar/LineupAssets/SEGA-logo.png",
+          "alt": "SEGA",
+          "w": 190
+        },
+        {
+          "src": "assets/calendar/LineupAssets/Likewize-logo.png",
+          "alt": "Likewize",
+          "w": 220
+        }
+      ],
+      "thanks": "Thank you to our sponsors, SEGA and Likewize!",
+      "prizes": [
+        {
+          "label": "Giveaways All Day\nStarting Around\n12 PM",
+          "icon": "ticket"
+        },
+        {
+          "label": "On-Stream\nGiveaways, Too!",
+          "icon": "twitch"
+        },
+        {
+          "label": "Lunch & Dinner\nProvided",
+          "icon": "utensils"
+        },
+        {
+          "label": "Play Games,\nMeet Streamers &\nTry the Latest Gear",
+          "icon": "gamepad"
+        }
+      ]
     }
   ],
   "weeklyThemes": [
