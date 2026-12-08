@@ -530,38 +530,46 @@
   body[data-event^="black-friday"] #card .ll-meta-below .cd-meta{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;padding:10px 30px;border-radius:16px;background:rgba(8,10,16,.72);border:1px solid rgba(255,255,255,.2);border-bottom:3px solid var(--ne-orange)}
   body[data-event^="black-friday"] #card .cd-meta-item .ic{width:46px;height:46px}
   body[data-event^="black-friday"] #card .ll-prize-section{margin-top:30px}
-  /* Power Up For Good (AbleGamers charity stream) card, Newegg dark-mode system (2026-12-08): flat #262626 panels with 1px #363636 borders and 12px radii (no extrusion, no slabs, no heavy shadows), #121212-based scrim over the blurred majorevent2 photo, orange only on the title and icons, date/time as the large left-aligned focus, a featured first perk tile over a row of three, plain-white full-width logo plates. */
-  body[data-event^="power-up"] #card .bg-scrim{background:linear-gradient(180deg,rgba(18,18,18,.78) 0%,rgba(18,18,18,.84) 40%,rgba(18,18,18,.90) 100%)}
-  body[data-event^="power-up"] #card .bg-photo{filter:saturate(.85)}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-top[hidden]{display:none!important}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row{display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;z-index:1}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row .brand-row{margin:0;flex:none}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row .nlogo-img{height:124px}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-plate-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-plate{width:auto!important;height:88px;box-sizing:border-box;padding:0 24px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:none;border:0}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-plate img{max-width:100%;max-height:52px;width:auto;height:auto;object-fit:contain;display:block}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block{text-align:left;margin-top:20px;padding:0;background:none;border:0;box-shadow:none}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block h1{font-size:68px;line-height:1.05;margin:0;white-space:nowrap;color:var(--ne-orange);text-shadow:none}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block .cd-sub{font-size:26px;margin:8px 0 0;text-align:left;color:#fff}
-  body[data-event^="power-up"] #card .ll-meta-below{margin-top:20px}
-  body[data-event^="power-up"] #card .ll-meta-below .cd-meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;padding:14px 28px;border-radius:12px;background:#262626;border:1px solid #363636;box-shadow:none}
-  body[data-event^="power-up"] #card .cd-meta-item{font-size:50px;font-weight:700;color:#fff;text-shadow:none;line-height:1.1;gap:18px}
+  /* Power Up For Good (AbleGamers charity stream) card: a centered row of four logos (Gamer Zone + AbleGamers + sponsors SEGA & Likewize) replaces the logo/tag block; title/subtitle centered beneath; date/time strip; 2x2 perk tiles. Same scrim/tile/strip treatment as the Black Friday card (pixel-verified contrast). */
+  body[data-event^="power-up"] #card .bg-scrim{background:linear-gradient(135deg,rgba(6,7,8,.9) 0%,rgba(6,7,8,.8) 40%,rgba(6,7,8,.7) 70%,rgba(6,7,8,.78) 100%)}
+  body[data-event^="power-up"] #card .ll-prize-table .prize-row{background:rgba(8,10,16,.80);border-color:rgba(255,255,255,.30)}
+  body[data-event^="power-up"] #card .cd-meta-item{font-size:46px}
+  body[data-event^="power-up"] #card .ll-meta-below{margin-top:18px}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block{text-align:center;margin-top:16px}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block h1{font-size:76px;line-height:1.05;margin:0;white-space:nowrap}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block .cd-sub{font-size:28px;margin:12px 0 0;text-align:center}
+  body[data-event^="power-up"] #card .ll-meta-below .cd-meta{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;padding:10px 30px;border-radius:16px;background:rgba(8,10,16,.72);border:1px solid rgba(255,255,255,.2);border-bottom:3px solid var(--ne-orange)}
   body[data-event^="power-up"] #card .cd-meta-item .ic{width:46px;height:46px}
-  body[data-event^="power-up"] #card .ll-prize-section{margin-top:20px}
-  body[data-event^="power-up"] #card .prize-heading{color:#fff;letter-spacing:.14em;text-shadow:none}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-feature-table{grid-template-columns:1fr;gap:0;margin-bottom:14px}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-rest-table{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table .prize-row,
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-feature-table .prize-row,
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-rest-table .prize-row{background:#262626;border:1px solid #363636;border-radius:12px;box-shadow:none;text-align:left}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-feature-table .prize-row{flex-direction:row;justify-content:flex-start;align-items:center;gap:26px;min-height:0;padding:14px 30px}
-  body[data-event^="power-up"] #card .ll-feature-table .prize-row .ic.prize-icon{width:76px;height:76px;margin:0;flex:none;filter:none}
-  body[data-event^="power-up"] #card .ll-feature-table .prize-row .prize-label-only{font-size:40px;line-height:1.12;text-align:left}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-rest-table .prize-row{flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:10px;min-height:0;padding:16px 18px}
-  body[data-event^="power-up"] #card .ll-rest-table .prize-row .ic.prize-icon{width:44px;height:44px;margin:0;flex:none;filter:none}
-  body[data-event^="power-up"] #card .ll-rest-table .prize-row .prize-label-only{font-size:24px;line-height:1.18;text-align:left}
-  body[data-event^="power-up"] #card .ll-thanks{margin-top:20px;text-align:center;font-size:28px;font-weight:700;color:#fff;position:relative;z-index:1;text-shadow:none}
-  body[data-event^="power-up"] #card .ll-footer{color:#fff;text-align:center;font-size:24px;text-shadow:none}
+  body[data-event^="power-up"] #card .ll-prize-section{margin-top:26px}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-top[hidden]{display:none!important}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row{display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:1}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-plate-row{display:flex;justify-content:center;align-items:center;gap:24px}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row .brand-row{margin:0;flex:none}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row .nlogo-img{height:158px}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-plate{flex:none;height:92px;box-sizing:border-box;padding:0 22px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:none}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-plate img{max-width:100%;max-height:54px;width:auto;height:auto;object-fit:contain;display:block}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table .prize-row{flex-direction:row;justify-content:flex-start;align-items:center;gap:22px;min-height:108px;padding:14px 24px;text-align:left;background:rgba(8,10,16,.80);border-color:rgba(255,255,255,.30)}
+  body[data-event^="power-up"] #card .ll-prize-table .prize-row .ic.prize-icon{width:58px;height:58px;margin:0;flex:none}
+  body[data-event^="power-up"] #card .ll-prize-table .prize-row .prize-label-only{font-size:31px;line-height:1.18;text-align:left}
+  body[data-event^="power-up"] #card .ll-thanks{margin-top:20px;text-align:center;font-size:30px;font-weight:700;color:#fff;position:relative;z-index:1}
+  /* Newegg-brand treatment (2026-12-08, per Eric: "less flat and AI, more on brand"): navy-to-night scrim over the (humanless) Newegg logo-wall photo instead of a flat black wash, orange event title, navy glass tiles with an orange accent rail, and an orange keyline under each logo plate. */
+  body[data-event^="power-up"] #card .bg-scrim{background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.68) 30%,rgba(0,0,0,.76) 62%,rgba(0,0,0,.86) 100%)}
+  body[data-event^="power-up"] #card .bg-photo{filter:saturate(.85)}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block h1{color:var(--ne-orange);text-shadow:0 3px 18px rgba(0,0,0,.55)}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block .cd-sub{color:#fff}
+  body[data-event^="power-up"] #card .ll-meta-below .cd-meta{background:rgba(20,20,22,.92);border:1px solid rgba(255,255,255,.28);border-bottom:4px solid var(--ne-orange)}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table .prize-row{background:rgba(20,20,22,.92);border:1px solid rgba(255,255,255,.26);border-left:6px solid var(--ne-orange)}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block{padding:12px 20px 14px;border-radius:20px;background:rgba(20,20,22,.92);border:1px solid rgba(255,255,255,.28);border-bottom:4px solid var(--ne-orange)}
+  body[data-event^="power-up"] #card .prize-heading,body[data-event^="power-up"] #card .ll-thanks,body[data-event^="power-up"] #card .ll-footer{text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9)}
+  body[data-event^="power-up"] #card .prize-heading{color:#fff;letter-spacing:.14em}
+  body[data-event^="power-up"] #card .ll-footer{color:#fff;text-align:center;font-size:24px}
+  /* Faux-3D "raised" treatment (2026-12-08, per Eric): pure CSS depth, no transforms, so text stays flat/sharp. Panels get a lit top bevel, a dark under-edge and a solid "side" slab; the title gets a stepped dark-brown extrusion with a 1px near-black keyline so the orange face keeps its edge; logo plates stay plain white. Every shadow sits OUTSIDE the text glyphs, so the pixel-verified contrast of the face is unchanged. */
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block h1{text-shadow:1px 1px 0 #2a1500,2px 2px 0 #3a1d00,3px 3px 0 #4a2600,4px 4px 0 #5a2f00,5px 5px 0 #6a3800,6px 6px 0 #4a2600,0 14px 20px rgba(0,0,0,.65)}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block,
+  body[data-event^="power-up"] #card .ll-meta-below .cd-meta,
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table .prize-row{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.6),0 6px 0 #000,0 16px 24px rgba(0,0,0,.6)}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table .prize-row .ic.prize-icon{filter:drop-shadow(0 3px 0 rgba(0,0,0,.7))}
 
   /* GTA6 art is a tall portrait cutout (~0.63:1); the shared 460px height left it tiny and the card top-heavy, so it is sized up to fill the card. */
   body:not(.fmt-horizontal)[data-event^="gta6"] #card .decor-img-inline{height:600px;top:0;border-radius:22px;border:2px solid rgba(255,255,255,.28);box-shadow:0 18px 44px rgba(0,0,0,.6)}
