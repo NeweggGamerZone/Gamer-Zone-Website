@@ -567,9 +567,9 @@
       "title": "Power Up For Good",
       "subtitle": "A 12-hour AbleGamers charity stream, live at the Newegg Gamer Zone.",
       "date": "2026-12-12",
-      "time": "10:00 AM to 7:00 PM",
+      "time": "9:30 AM to 9:30 PM",
       "type": "major",
-      "blurb": "Power Up For Good: a 12-hour AbleGamers charity livestream with an in-person party at the Newegg Gamer Zone from 10 AM to 7 PM. Giveaways throughout the day (starting around 12 PM) plus on-stream giveaways, lunch and dinner provided, games, streamers, the latest gear, and the AbleGamers livestream in person. Thank you to our sponsors, SEGA and Likewize!",
+      "blurb": "Power Up For Good: a 12-hour AbleGamers charity livestream with an in-person party at the Newegg Gamer Zone from 9:30 AM to 9:30 PM. Giveaways all day starting at noon plus on-stream giveaways, lunch and dinner provided, games, donations, the latest tech, and the AbleGamers livestream in person. Thank you to our sponsors, SEGA and Likewize!",
       "featured": true,
       "reservation": false,
       "accent": "#FFC400",
@@ -577,33 +577,33 @@
       "labelLayout": true,
       "metaBelow": true,
       "titleBelow": true,
-      "image": "assets/calendar/BGAssets/tournament-major-bg-blurred.jpg",
+      "image": "assets/calendar/BGAssets/freeplay-bg2.jpg",
       "prizeHeading": "What to Expect",
       "logoRow": [
         {
           "src": "assets/calendar/LineupAssets/AbleGamers-logo.png",
           "alt": "AbleGamers",
-          "w": 270
+          "w": 290
         },
         {
           "src": "assets/calendar/LineupAssets/SEGA-logo.png",
           "alt": "SEGA",
-          "w": 190
+          "w": 290
         },
         {
           "src": "assets/calendar/LineupAssets/Likewize-logo.png",
           "alt": "Likewize",
-          "w": 220
+          "w": 290
         }
       ],
       "thanks": "Thank you to our sponsors, SEGA and Likewize!",
       "prizes": [
         {
-          "label": "Giveaways All Day\nStarting Around\n12 PM",
+          "label": "Giveaways All Day\nStarting at Noon!",
           "icon": "ticket"
         },
         {
-          "label": "On-Stream\nGiveaways, Too!",
+          "label": "On-Stream\nGiveaways",
           "icon": "twitch"
         },
         {
@@ -611,7 +611,7 @@
           "icon": "utensils"
         },
         {
-          "label": "Play Games,\nMeet Streamers &\nTry the Latest Gear",
+          "label": "Play Games, Donate,\n& Try the Latest Tech",
           "icon": "gamepad"
         }
       ]
