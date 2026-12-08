@@ -546,7 +546,7 @@
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-plate-row{display:flex;justify-content:center;align-items:center;gap:24px}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row .brand-row{margin:0;flex:none}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row .nlogo-img{height:158px}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-plate{flex:none;height:92px;box-sizing:border-box;padding:0 22px;background:#fff;border-radius:14px;border-bottom:4px solid var(--ne-orange);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-plate{flex:none;height:92px;box-sizing:border-box;padding:0 22px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:none}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-plate img{max-width:100%;max-height:54px;width:auto;height:auto;object-fit:contain;display:block}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table .prize-row{flex-direction:row;justify-content:flex-start;align-items:center;gap:22px;min-height:108px;padding:14px 24px;text-align:left;background:rgba(8,10,16,.80);border-color:rgba(255,255,255,.30)}
@@ -564,12 +564,11 @@
   body[data-event^="power-up"] #card .prize-heading,body[data-event^="power-up"] #card .ll-thanks,body[data-event^="power-up"] #card .ll-footer{text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9)}
   body[data-event^="power-up"] #card .prize-heading{color:#fff;letter-spacing:.14em}
   body[data-event^="power-up"] #card .ll-footer{color:#fff;text-align:center;font-size:24px}
-  /* Faux-3D "raised" treatment (2026-12-08, per Eric): pure CSS depth, no transforms, so text stays flat/sharp. Panels get a lit top bevel, a dark under-edge and a solid "side" slab; the title gets a stepped dark-brown extrusion with a 1px near-black keyline so the orange face keeps its edge; logo plates get a light slab. Every shadow sits OUTSIDE the text glyphs, so the pixel-verified contrast of the face is unchanged. */
+  /* Faux-3D "raised" treatment (2026-12-08, per Eric): pure CSS depth, no transforms, so text stays flat/sharp. Panels get a lit top bevel, a dark under-edge and a solid "side" slab; the title gets a stepped dark-brown extrusion with a 1px near-black keyline so the orange face keeps its edge; logo plates stay plain white. Every shadow sits OUTSIDE the text glyphs, so the pixel-verified contrast of the face is unchanged. */
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block h1{text-shadow:1px 1px 0 #2a1500,2px 2px 0 #3a1d00,3px 3px 0 #4a2600,4px 4px 0 #5a2f00,5px 5px 0 #6a3800,6px 6px 0 #4a2600,0 14px 20px rgba(0,0,0,.65)}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block,
   body[data-event^="power-up"] #card .ll-meta-below .cd-meta,
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table .prize-row{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.6),0 6px 0 #000,0 16px 24px rgba(0,0,0,.6)}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-plate{box-shadow:inset 0 -2px 0 rgba(0,0,0,.08),0 6px 0 #9aa0a8,0 16px 24px rgba(0,0,0,.6)}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table .prize-row .ic.prize-icon{filter:drop-shadow(0 3px 0 rgba(0,0,0,.7))}
 
   /* GTA6 art is a tall portrait cutout (~0.63:1); the shared 460px height left it tiny and the card top-heavy, so it is sized up to fill the card. */
