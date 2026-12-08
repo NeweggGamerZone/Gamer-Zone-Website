@@ -554,14 +554,14 @@
   body[data-event^="power-up"] #card .ll-prize-table .prize-row .prize-label-only{font-size:31px;line-height:1.18;text-align:left}
   body[data-event^="power-up"] #card .ll-thanks{margin-top:20px;text-align:center;font-size:30px;font-weight:700;color:#fff;position:relative;z-index:1}
   /* Newegg-brand treatment (2026-12-08, per Eric: "less flat and AI, more on brand"): navy-to-night scrim over the (humanless) Newegg logo-wall photo instead of a flat black wash, orange event title, navy glass tiles with an orange accent rail, and an orange keyline under each logo plate. */
-  body[data-event^="power-up"] #card .bg-scrim{background:linear-gradient(180deg,rgba(3,22,58,.55) 0%,rgba(3,20,52,.62) 30%,rgba(2,14,38,.7) 62%,rgba(2,12,32,.82) 100%)}
-  body[data-event^="power-up"] #card .bg-photo{filter:saturate(1.15)}
+  body[data-event^="power-up"] #card .bg-scrim{background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.68) 30%,rgba(0,0,0,.76) 62%,rgba(0,0,0,.86) 100%)}
+  body[data-event^="power-up"] #card .bg-photo{filter:saturate(.85)}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block h1{color:var(--ne-orange);text-shadow:0 3px 18px rgba(0,0,0,.55)}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block .cd-sub{color:#fff}
-  body[data-event^="power-up"] #card .ll-meta-below .cd-meta{background:linear-gradient(135deg,rgba(13,84,185,.38),rgba(3,27,71,.82));border:1px solid rgba(111,169,255,.45);border-bottom:4px solid var(--ne-orange)}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table .prize-row{background:linear-gradient(135deg,rgba(13,84,185,.30),rgba(3,22,58,.88));border:1px solid rgba(111,169,255,.38);border-left:6px solid var(--ne-orange)}
-  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block{padding:12px 20px 14px;border-radius:20px;background:linear-gradient(135deg,rgba(8,52,126,.92),rgba(3,22,58,.96));border:1px solid rgba(111,169,255,.4);border-bottom:4px solid var(--ne-orange)}
-  body[data-event^="power-up"] #card .prize-heading,body[data-event^="power-up"] #card .ll-thanks,body[data-event^="power-up"] #card .ll-footer{text-shadow:0 2px 10px rgba(2,12,32,.95),0 0 3px rgba(2,12,32,.9)}
+  body[data-event^="power-up"] #card .ll-meta-below .cd-meta{background:linear-gradient(135deg,rgba(38,38,42,.82),rgba(8,8,10,.92));border:1px solid rgba(255,255,255,.28);border-bottom:4px solid var(--ne-orange)}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-prize-table .prize-row{background:linear-gradient(135deg,rgba(38,38,42,.80),rgba(8,8,10,.92));border:1px solid rgba(255,255,255,.26);border-left:6px solid var(--ne-orange)}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block{padding:12px 20px 14px;border-radius:20px;background:linear-gradient(135deg,rgba(38,38,42,.9),rgba(8,8,10,.96));border:1px solid rgba(255,255,255,.28);border-bottom:4px solid var(--ne-orange)}
+  body[data-event^="power-up"] #card .prize-heading,body[data-event^="power-up"] #card .ll-thanks,body[data-event^="power-up"] #card .ll-footer{text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9)}
   body[data-event^="power-up"] #card .prize-heading{color:#fff;letter-spacing:.14em}
   body[data-event^="power-up"] #card .ll-footer{color:#E6ECF8}
 
@@ -738,7 +738,7 @@
         ${ev.bonusPrizes ? `<div class="prize-heading ll-bonus-heading">${esc(ev.bonusPrizes.heading)}</div><div class="prize-table ll-prize-table ll-bonus-table">${ev.bonusPrizes.amounts.map((a, i) => `<div class="prize-row ll-mini"><span class="amt">$${a}</span><span class="place-label">${ord(i + 1)} Place</span></div>`).join('')}</div>` : ''}
       </div>
       ${ev.thanks ? `<div class="ll-thanks">${esc(ev.thanks)}</div>` : ''}
-      <div class="footer-line ll-footer">Free to enter the Zone · Walk-ins welcome</div>`;
+      <div class="footer-line ll-footer">${esc(ev.footerLine || 'Free to enter the Zone · Walk-ins welcome')}</div>`;
   } else {
     card.innerHTML = `
       <div class="bg-photo" style="background-image:url('${bgUrl}')" aria-hidden="true"></div>

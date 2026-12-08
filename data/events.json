@@ -577,7 +577,7 @@
       "labelLayout": true,
       "metaBelow": true,
       "titleBelow": true,
-      "image": "assets/calendar/BGAssets/power-up-party-bg-blurred.jpg",
+      "image": "assets/calendar/BGAssets/majorevent2-bg-blurred.jpg",
       "prizeHeading": "What to Expect",
       "logoRow": [
         {
@@ -614,7 +614,8 @@
           "label": "Play Games, Donate,\n& Try the Latest Tech",
           "icon": "gamepad"
         }
-      ]
+      ],
+      "footerLine": "Always Play For Free at the Newegg Gamer Zone - Walk-ins Welcome"
     }
   ],
   "weeklyThemes": [
