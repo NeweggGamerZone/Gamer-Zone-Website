@@ -36,12 +36,12 @@
 
   // 62 written Google reviews (5 stars each), captured in an earlier sync
   // with Google's listing. The aggregate stat line in index.html
-  // ("4.9 rating · 192 Google reviews") is refreshed daily against the
-  // live Google Business Profile count (now 4.9, 192 total reviews
-  // as of 2026-11-30, up from 172) -- this written pool is NOT re-scraped
+  // ("4.9 rating · 193 Google reviews") is refreshed daily against the
+  // live Google Business Profile count (now 4.9, 193 total reviews
+  // as of 2026-12-08, up from 192) -- this written pool is NOT re-scraped
   // by that daily refresh (per request, it only updates the quantity, it
   // never adds/edits written reviews), so the gap between 62 written here
-  // and the real total will keep growing over time (130 unwritten/other
+  // and the real total will keep growing over time (131 unwritten/other
   // 5-star ratings as of this count). Re-sync this pool itself in its own
   // pass if the written reviews ever need refreshing.
   // 2026-09-04 (per Eric): one review whose only attribution Google had on
