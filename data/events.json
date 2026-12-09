@@ -601,15 +601,16 @@
           "role": "sponsor"
         }
       ],
-      "thanks": "Thank you to our sponsors, SEGA and Likewize!",
+      "thanks": "Thanks to our sponsors SEGA and Likewize",
       "prizes": [
         {
           "label": "In-Person Giveaways\nStarting at Noon!",
           "icon": "ticket"
         },
         {
-          "label": "Live on Twitch\n9:30 AM – 9:30 PM PST",
-          "icon": "twitch"
+          "label": "Giveaways on Twitch\n9:30 AM – 9:30 PM PST",
+          "icon": "twitch",
+          "accent": true
         },
         {
           "label": "Lunch & Dinner\nProvided",
@@ -620,9 +621,10 @@
           "icon": "gamepad"
         }
       ],
-      "footerLine": "Always Play For Free at the Newegg Gamer Zone - Walk-ins Welcome",
+      "footerLine": "Always free to play, walk-ins welcome.",
       "timezone": "PST",
-      "location": "Newegg Gamer Zone, Diamond Bar, CA 91765"
+      "location": "Newegg Gamer Zone, Diamond Bar, CA 91765",
+      "titleAccent": "For Good"
     }
   ],
   "weeklyThemes": [

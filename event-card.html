@@ -581,6 +581,14 @@
   body[data-event^="power-up"] #card .ll-prize-table .prize-row .prize-label-only{font-size:32px;font-weight:800}
   body[data-event^="power-up"] #card .ll-thanks{font-size:30px}
   body[data-event^="power-up"] #card .ll-footer{font-size:28px;font-weight:700}
+  /* Color restraint (2026-12-09, Eric + Ben): orange only on "FOR GOOD" and the Twitch CTA icon; every other icon is light gray; headline face is white with a neutral (not brown) extrusion. Thank-you and footer lines are shortened and set larger instead of shrunk. */
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block h1{color:#fff;text-shadow:1px 1px 0 #2b2b30,2px 2px 0 #26262b,3px 3px 0 #212126,4px 4px 0 #1c1c21,5px 5px 0 #17171c,6px 6px 0 #101014,0 14px 20px rgba(0,0,0,.65)}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-title-block h1 .t-accent{color:var(--ne-orange)}
+  body[data-event^="power-up"] #card .cd-meta-item .ic,body[data-event^="power-up"] #card .cd-meta-loc .ic{color:#E0E0E0}
+  body[data-event^="power-up"] #card .ll-prize-table .prize-row .ic.prize-icon{color:#E0E0E0}
+  body[data-event^="power-up"] #card .ll-prize-table .prize-row.prize-accent .ic.prize-icon{color:var(--ne-orange)}
+  body[data-event^="power-up"] #card .ll-thanks{font-size:38px;margin-top:18px;line-height:1.2}
+  body[data-event^="power-up"] #card .ll-footer{font-size:38px;font-weight:700;margin-top:0;line-height:1.2}
   /* Collab lockup + sponsors split (2026-12-09): "Gamer Zone x AbleGamers" at the top (the beneficiary is a partner, not a sponsor); SEGA/Likewize alone under the cards with the thank-you line. Logo heights are set per logo (data h) so all three carry equal visual weight. Location line sits under the time in the date panel. */
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-collab{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:18px;position:relative;left:-2.5px}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-row .nlogo-img{height:116px}
@@ -670,8 +678,13 @@
   // a known icon name. Mirrored in calendar.js's own identical helper so
   // the live calendar panel and this export stay in sync.
   const iconHTML = name => !name ? '' : (GZ_ICONS[name] ? GZ.icon(name, 'ic prize-icon') : `<span class="prize-icon-emoji" aria-hidden="true">${esc(name)}</span>`);
+  // Optional accent span in the headline (ev.titleAccent = the substring to color); everything else keeps the h1 color.
+  const titleHTML = (() => {
+    const t = ev.title || '', a = ev.titleAccent || '', i = a ? t.toLowerCase().indexOf(a.toLowerCase()) : -1;
+    return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<span class="t-accent">' + esc(t.slice(i, i + a.length)) + '</span>' + esc(t.slice(i + a.length));
+  })();
   const prizeTile = p => p.label
-    ? `<div class="prize-row prize-row-label">${iconHTML(p.icon)}<span class="amt prize-label-only">${esc(p.label)}</span></div>`
+    ? `<div class="prize-row prize-row-label${p.accent ? ' prize-accent' : ''}">${iconHTML(p.icon)}<span class="amt prize-label-only">${esc(p.label)}</span></div>`
     : `<div class="prize-row"><span class="amt">$${p.amount}</span><span class="place-label">${ord(p.place)} Place</span></div>`;
   const prizeHTML = (ev.prizes && ev.prizes.length)
     ? `<div class="prize-heading">${esc(ev.prizeHeading || 'Bracket Prizing')}</div><div class="prize-table">${ev.prizes.map(prizeTile).join('')}</div>`
@@ -751,13 +764,13 @@
           <div class="ll-text">
             ${brandRowHTML}
             ${tagHTML}
-            ${ev.titleBelow ? '' : `<h1>${esc(ev.title)}</h1>
+            ${ev.titleBelow ? '' : `<h1>${titleHTML}</h1>
             ${ev.subtitle ? `<p class="cd-sub">${esc(ev.subtitle)}</p>` : ''}`}
             ${ev.metaBelow ? '' : metaHTML}
           </div>
           ${ev.decorImage ? `<img class="decor-img decor-img-inline" src="${esc(ev.decorImage)}" alt="" aria-hidden="true">` : ''}
         </div>
-        ${ev.titleBelow ? `<div class="ll-title-block"><h1>${esc(ev.title)}</h1>${ev.subtitle ? `<p class="cd-sub">${esc(ev.subtitle)}</p>` : ''}</div>` : ''}
+        ${ev.titleBelow ? `<div class="ll-title-block"><h1>${titleHTML}</h1>${ev.subtitle ? `<p class="cd-sub">${esc(ev.subtitle)}</p>` : ''}</div>` : ''}
         ${ev.metaBelow ? `<div class="ll-meta-below">${metaHTML}</div>` : ''}
       </div>
       <div class="ll-prize-section">
@@ -777,7 +790,7 @@
       <div class="content">
         ${brandRowHTML}
         ${tagHTML}
-        <h1>${esc(ev.title)}</h1>
+        <h1>${titleHTML}</h1>
         ${ev.subtitle ? `<p class="cd-sub">${esc(ev.subtitle)}</p>` : ''}
         ${metaHTML}
         ${prizeHTML}
