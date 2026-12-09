@@ -583,8 +583,8 @@
         {
           "src": "assets/calendar/LineupAssets/AbleGamers-logo.png",
           "alt": "AbleGamers",
-          "w": 270,
-          "h": 44,
+          "w": 300,
+          "h": 56,
           "role": "partner"
         },
         {
@@ -609,7 +609,7 @@
           "icon": "ticket"
         },
         {
-          "label": "On-Stream Giveaways\nLive on Twitch\n9:30 AM – 9:30 PM PST",
+          "label": "Live on Twitch\n9:30 AM – 9:30 PM PST",
           "icon": "twitch"
         },
         {
