@@ -605,7 +605,8 @@
       "prizes": [
         {
           "label": "In-Person Giveaways\nStarting at Noon!",
-          "icon": "ticket"
+          "icon": "ticket",
+          "accent": true
         },
         {
           "label": "Giveaways on Twitch\n9:30 AM – 9:30 PM PST",
