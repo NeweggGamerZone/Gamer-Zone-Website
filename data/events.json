@@ -569,7 +569,7 @@
       "date": "2026-12-12",
       "time": "9:30 AM to 9:30 PM",
       "type": "major",
-      "blurb": "Power Up For Good: a 12-hour AbleGamers charity livestream with an in-person party at the Newegg Gamer Zone from 9:30 AM to 9:30 PM. Giveaways all day starting at noon plus on-stream giveaways, lunch and dinner provided, games, donations, the latest tech, and the AbleGamers livestream in person. Thank you to our sponsors, SEGA and Likewize!",
+      "blurb": "Power Up For Good: a 12-hour AbleGamers charity livestream with an in-person party at the Newegg Gamer Zone from 9:30 AM to 9:30 PM. In-person giveaways starting at noon plus on-stream giveaways on Twitch, lunch and dinner provided, games, donations, the latest tech, and the AbleGamers livestream in person. Thank you to our sponsors, SEGA and Likewize!",
       "featured": true,
       "reservation": false,
       "accent": "#FFC400",
@@ -583,27 +583,33 @@
         {
           "src": "assets/calendar/LineupAssets/AbleGamers-logo.png",
           "alt": "AbleGamers",
-          "w": 290
+          "w": 270,
+          "h": 44,
+          "role": "partner"
         },
         {
           "src": "assets/calendar/LineupAssets/SEGA-logo.png",
           "alt": "SEGA",
-          "w": 290
+          "w": 270,
+          "h": 52,
+          "role": "sponsor"
         },
         {
           "src": "assets/calendar/LineupAssets/Likewize-logo.png",
           "alt": "Likewize",
-          "w": 290
+          "w": 270,
+          "h": 42,
+          "role": "sponsor"
         }
       ],
       "thanks": "Thank you to our sponsors, SEGA and Likewize!",
       "prizes": [
         {
-          "label": "Giveaways All Day\nStarting at Noon!",
+          "label": "In-Person Giveaways\nStarting at Noon!",
           "icon": "ticket"
         },
         {
-          "label": "On-Stream\nGiveaways",
+          "label": "On-Stream Giveaways\nLive on Twitch\n9:30 AM – 9:30 PM PST",
           "icon": "twitch"
         },
         {
@@ -615,7 +621,9 @@
           "icon": "gamepad"
         }
       ],
-      "footerLine": "Always Play For Free at the Newegg Gamer Zone - Walk-ins Welcome"
+      "footerLine": "Always Play For Free at the Newegg Gamer Zone - Walk-ins Welcome",
+      "timezone": "PST",
+      "location": "Newegg Gamer Zone, Diamond Bar, CA 91765"
     }
   ],
   "weeklyThemes": [
