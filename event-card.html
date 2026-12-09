@@ -588,6 +588,7 @@
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-collab .ll-logo-plate{height:96px}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-logo-plate img{max-height:none;max-width:100%;width:auto}
   body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-plate-row .ll-logo-plate{height:76px}
+  body:not(.fmt-horizontal)[data-event^="power-up"] #card .ll-collab .ll-logo-plate.ll-logo-bare{width:auto!important;height:auto;padding:0;background:none;border-radius:0}
   body[data-event^="power-up"] #card .cd-meta-loc{font-size:34px;font-weight:700;gap:12px;margin-top:2px}
   body[data-event^="power-up"] #card .cd-meta-loc .ic{width:34px;height:34px}
 
@@ -745,7 +746,7 @@
       <div class="bg-photo" style="background-image:url('${bgUrl}')" aria-hidden="true"></div>
       <div class="bg-scrim" aria-hidden="true"></div>
       <div class="content ll-content">
-        ${ev.logoRow ? `<div class="ll-logo-row"><div class="ll-collab">${brandRowHTML}${ev.logoRow.filter(l => l.role === 'partner').map(l => `<span class="ll-x" aria-label="and">&times;</span><span class="ll-logo-plate" style="width:${l.w || 220}px"><img src="${esc(l.src)}" alt="${esc(l.alt || '')}" style="height:${l.h || 50}px"></span>`).join('')}</div></div>` : ''}
+        ${ev.logoRow ? `<div class="ll-logo-row"><div class="ll-collab">${brandRowHTML}${ev.logoRow.filter(l => l.role === 'partner').map(l => `<span class="ll-x" aria-label="and">&times;</span><span class="ll-logo-plate ll-logo-bare"><img src="${esc(l.src)}" alt="${esc(l.alt || '')}" style="height:${l.h || 50}px"></span>`).join('')}</div></div>` : ''}
         <div class="ll-top"${ev.logoRow ? ' hidden' : ''}>
           <div class="ll-text">
             ${brandRowHTML}

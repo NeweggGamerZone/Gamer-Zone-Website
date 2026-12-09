@@ -581,10 +581,9 @@
       "prizeHeading": "What to Expect",
       "logoRow": [
         {
-          "src": "assets/calendar/LineupAssets/AbleGamers-logo.png",
+          "src": "assets/calendar/LineupAssets/AbleGamers-logo-white.png",
           "alt": "AbleGamers",
-          "w": 300,
-          "h": 56,
+          "h": 100,
           "role": "partner"
         },
         {
