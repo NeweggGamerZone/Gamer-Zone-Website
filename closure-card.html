@@ -32,7 +32,7 @@
   #card .bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,20,79,.96) 0%,rgba(9,20,79,.93) 45%,rgba(8,75,166,.90) 100%)}
   #card .fx{position:absolute;inset:0;width:1200px;height:1200px;z-index:1;pointer-events:none}
   #card .content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center}
-  #card .logo{height:132px;display:block;margin-top:30px}
+  #card .logo{height:116px;display:block;margin-top:22px}
   #card .kicker{margin-top:18px;font-weight:800;font-size:32px;letter-spacing:.26em;text-transform:uppercase;color:#fff}
   #card .panel{width:100%;box-sizing:border-box;border-radius:22px;text-align:center;background:linear-gradient(180deg,#09144F 0%,#0b2a78 100%);border:2px solid rgba(156,196,255,.55);box-shadow:0 18px 40px rgba(0,0,0,.45)}
   #card .headline{margin-top:20px;padding:20px 20px 22px}
@@ -46,10 +46,11 @@
   #card .dates .closed .ic{width:58px;height:58px}
   #card .dates .sub{margin-top:6px;font-size:30px;font-weight:700;color:#fff}
   /* reopen = a brand-orange gradient "pill" (the guide's orange gradient), navy text */
-  #card .dates .reopen{margin:20px auto 0;width:max-content;max-width:100%;box-sizing:border-box;padding:12px 38px;border-radius:999px;background:linear-gradient(90deg,var(--orange),var(--gold));color:var(--navy);font-size:44px;gap:16px;box-shadow:0 10px 26px rgba(246,99,0,.35)}
+  #card .dates .lastopen{margin-top:2px;color:var(--grey2)}
+  #card .dates .reopen{margin:18px auto 0;width:max-content;max-width:100%;box-sizing:border-box;padding:12px 38px;border-radius:999px;background:linear-gradient(90deg,var(--orange),var(--gold));color:var(--navy);font-size:44px;gap:16px;box-shadow:0 10px 26px rgba(246,99,0,.35)}
   #card .dates .reopen .ic{width:42px;height:42px;color:var(--navy)}
-  #card .thanks{margin-top:30px;font-weight:800;font-size:38px;line-height:1.22;text-align:center;color:#fff}
-  #card .where{margin-top:22px;font-size:24px;font-weight:600;color:var(--grey1);text-align:center;background:var(--navy);padding:8px 26px;border-radius:999px}
+  #card .thanks{margin-top:24px;font-weight:800;font-size:38px;line-height:1.22;text-align:center;color:#fff}
+  #card .where{margin-top:16px;font-size:24px;font-weight:600;color:var(--grey1);text-align:center;background:var(--navy);padding:8px 26px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -64,6 +65,7 @@
     <div class="panel dates">
       <div class="row closed"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 011 1v1h8V3a1 1 0 112 0v1h1a3 3 0 013 3v12a3 3 0 01-3 3H5a3 3 0 01-3-3V7a3 3 0 013-3h1V3a1 1 0 011-1zM4 10v9a1 1 0 001 1h14a1 1 0 001-1v-9H4z" fill="currentColor"/></svg><span id="closedRange"></span></div>
       <div class="sub" id="closedLabel"></div>
+      <div class="sub lastopen" id="lastOpen"></div>
       <div class="row reopen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5v5.2l3.6 2.1-.9 1.5L11 13V7h2z" fill="currentColor"/></svg><span id="reopen"></span></div>
     </div>
     <div class="thanks" id="thanks"></div>
@@ -78,6 +80,7 @@
     reason: 'Holiday season + CES',
     closedRange: 'Dec 24 \u2013 Jan 9',
     closedLabel: 'Newegg Gamer Zone will be closed',
+    lastOpen: 'Our last open day is Dec 23',
     reopen: 'Reopening Tue, Jan 12',
     thanks: 'Thank you for playing with us!<br>See you in the new year.',
     where: 'Newegg Gamer Zone \u00B7 Diamond Bar, CA 91765'
@@ -87,6 +90,7 @@
   document.getElementById('reason').textContent = CONFIG.reason;
   document.getElementById('closedRange').textContent = CONFIG.closedRange;
   document.getElementById('closedLabel').textContent = CONFIG.closedLabel;
+  document.getElementById('lastOpen').textContent = CONFIG.lastOpen;
   document.getElementById('reopen').textContent = CONFIG.reopen;
   document.getElementById('thanks').innerHTML = CONFIG.thanks;
   document.getElementById('where').textContent = CONFIG.where;
