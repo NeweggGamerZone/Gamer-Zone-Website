@@ -27,14 +27,14 @@
   :root{--navy:#09144F;--blue:#084BA6;--gold:#FA9D28;--orange:#F66300;--grey1:#D1D1D1;--grey2:#E8E8E8;--bl13:#002D6A;--bl14:#05225E;--bl08:#4D86E5;--bl05:#A2C2F5;--bl04:#BCD5FA}
   html,body{margin:0;padding:0;background:#000}
   #card{width:1200px;height:1200px;position:relative;overflow:hidden;box-sizing:border-box;padding:70px;display:flex;flex-direction:column;align-items:center;font-family:var(--eu-body);color:#fff}
-  #card .bg-photo{position:absolute;inset:0;background:url('assets/calendar/BGAssets/majorevent2-bg-blurred.jpg') center 32%/cover;filter:saturate(.9)}
+  #card .bg-photo{position:absolute;inset:0;background:url('assets/calendar/BGAssets/majorevent2-bg-blurred.jpg') center 32%/cover;filter:saturate(.35) brightness(.8)}
   /* brand blue gradient (navy -> blue) over the photo */
-  #card .bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,34,94,.80) 0%,rgba(5,34,94,.74) 45%,rgba(0,45,106,.66) 100%)}
+  #card .bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,18,.90) 0%,rgba(30,30,32,.86) 50%,rgba(38,38,38,.82) 100%)}
   #card .fx{position:absolute;inset:0;width:1200px;height:1200px;z-index:1;pointer-events:none}
   #card .content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center}
   #card .logo{height:116px;display:block;margin-top:22px}
   #card .kicker{margin-top:18px;font-weight:700;font-size:32px;letter-spacing:.26em;text-transform:uppercase;color:#fff}
-  #card .panel{width:100%;box-sizing:border-box;border-radius:20px;text-align:center;background:linear-gradient(180deg,var(--bl14) 0%,var(--bl13) 100%);border:2px solid var(--bl08);box-shadow:0 12px 28px rgba(0,0,0,.3)}
+  #card .panel{width:100%;box-sizing:border-box;border-radius:20px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.05) 45%,rgba(255,255,255,.09) 100%);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1.5px solid rgba(255,255,255,.26);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),0 14px 30px rgba(0,0,0,.35)}
   #card .headline{margin-top:20px;padding:20px 20px 22px}
   #card .headline h1{margin:0;font-family:var(--head);font-weight:800;font-size:80px;line-height:1.04;text-transform:uppercase;color:#fff}
   #card .headline h1 .acc{color:var(--gold)}
@@ -46,11 +46,13 @@
   #card .dates .closed .ic{width:58px;height:58px}
   #card .dates .sub{margin-top:6px;font-size:30px;font-weight:700;color:#fff}
   /* reopen = a brand-orange gradient "pill" (the guide's orange gradient), navy text */
-  #card .dates .lastopen{margin-top:2px;color:var(--grey2)}
   #card .dates .reopen{margin:18px auto 0;width:max-content;max-width:100%;box-sizing:border-box;padding:12px 38px;border-radius:999px;background:var(--gold);color:#000;font-size:44px;font-weight:800;gap:16px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
   #card .dates .reopen .ic{width:42px;height:42px;color:#000}
-  #card .thanks{margin-top:24px;font-weight:800;font-size:38px;line-height:1.22;text-align:center;color:#fff}
-  #card .where{margin-top:16px;font-size:24px;font-weight:600;color:var(--grey1);text-align:center;background:var(--navy);padding:8px 26px;border-radius:999px}
+  #card .bottom{margin-top:14px;width:100%;display:grid;grid-template-columns:1fr 190px 1fr;align-items:center}
+  #card .thanks{font-weight:800;font-size:36px;line-height:1.22;color:#fff}
+  #card .thanks.t1{text-align:right;padding-right:6px}
+  #card .thanks.t2{text-align:left;padding-left:6px}
+  #card .bot{height:248px;width:auto;justify-self:center;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
 </style>
 </head>
 <body>
@@ -65,11 +67,13 @@
     <div class="panel dates">
       <div class="row closed"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 011 1v1h8V3a1 1 0 112 0v1h1a3 3 0 013 3v12a3 3 0 01-3 3H5a3 3 0 01-3-3V7a3 3 0 013-3h1V3a1 1 0 011-1zM4 10v9a1 1 0 001 1h14a1 1 0 001-1v-9H4z" fill="currentColor"/></svg><span id="closedRange"></span></div>
       <div class="sub" id="closedLabel"></div>
-      <div class="sub lastopen" id="lastOpen"></div>
       <div class="row reopen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5v5.2l3.6 2.1-.9 1.5L11 13V7h2z" fill="currentColor"/></svg><span id="reopen"></span></div>
     </div>
-    <div class="thanks" id="thanks"></div>
-    <div class="where" id="where"></div>
+    <div class="bottom">
+      <div class="thanks t1" id="thanks1"></div>
+      <img class="bot" src="assets/calendar/LineupAssets/eggbot-holiday.png" alt="Eggbot in an elf outfit">
+      <div class="thanks t2" id="thanks2"></div>
+    </div>
   </div>
 </div>
 <script>
@@ -80,21 +84,19 @@
     reason: 'Holiday season + CES',
     closedRange: 'Dec 24 \u2013 Jan 9',
     closedLabel: 'Newegg Gamer Zone will be closed',
-    lastOpen: 'Our last open day is Dec 23',
     reopen: 'Reopening Tue, Jan 12',
-    thanks: 'Thank you for playing with us!<br>See you in the new year.',
-    where: 'Newegg Gamer Zone \u00B7 Diamond Bar, CA 91765'
+    thanks1: 'Thank you for<br>playing with us!',
+    thanks2: 'See you in<br>the new year.',
   };
   document.getElementById('kicker').textContent = CONFIG.kicker;
   document.getElementById('title').innerHTML = CONFIG.title.join('<br>');
   document.getElementById('reason').textContent = CONFIG.reason;
   document.getElementById('closedRange').textContent = CONFIG.closedRange;
   document.getElementById('closedLabel').textContent = CONFIG.closedLabel;
-  document.getElementById('lastOpen').textContent = CONFIG.lastOpen;
   document.getElementById('reopen').textContent = CONFIG.reopen;
-  document.getElementById('thanks').innerHTML = CONFIG.thanks;
-  document.getElementById('where').textContent = CONFIG.where;
-
+  document.getElementById('thanks1').innerHTML = CONFIG.thanks1;
+  document.getElementById('thanks2').innerHTML = CONFIG.thanks2;
+  
   // Restrained winter motif: two large thin-line geometric snowflakes cropped by the card edges,
   // plus a sparse scatter of small crisp snow dots. No glows, bokeh or string lights.
   let seed = 1226;
@@ -102,7 +104,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const fx = document.getElementById('fx');
   const el = (n, a, p = fx) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
-  const ICE = '#BCD5FA'; // bl-04
+  const ICE = '#E8E8E8'; // gy-03
   function flake(cx, cy, R, rot, op) {
     const g = el('g', { transform: `translate(${cx} ${cy}) rotate(${rot})`, opacity: op, fill: 'none', stroke: ICE, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
     for (let a = 0; a < 6; a++) {
@@ -118,7 +120,7 @@
   flake(15, 1185, 270, 28, .22);
 
   const cardBox = document.getElementById('card').getBoundingClientRect();
-  const keepOut = ['kicker', 'thanks', 'where'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return { l: r.left - cardBox.left - 30, r: r.right - cardBox.left + 30, t: r.top - cardBox.top - 24, b: r.bottom - cardBox.top + 24 }; });
+  const keepOut = ['kicker', 'thanks1', 'thanks2'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return { l: r.left - cardBox.left - 30, r: r.right - cardBox.left + 30, t: r.top - cardBox.top - 24, b: r.bottom - cardBox.top + 24 }; });
   for (let i = 0; i < 60; i++) {
     const x = rnd() * 1200, y = rnd() * 1200, r = 1.4 + rnd() * rnd() * 3.2;
     if (keepOut.some(k => x + 8 > k.l && x - 8 < k.r && y + 8 > k.t && y - 8 < k.b)) continue;
