@@ -24,31 +24,31 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/style.css?v=120">
 <style>
-  :root{--navy:#09144F;--blue:#084BA6;--gold:#FA9D28;--orange:#F66300;--grey1:#D1D1D1;--grey2:#E8E8E8}
+  :root{--navy:#09144F;--blue:#084BA6;--gold:#FA9D28;--orange:#F66300;--grey1:#D1D1D1;--grey2:#E8E8E8;--bl13:#002D6A;--bl14:#05225E;--bl08:#4D86E5;--bl05:#A2C2F5;--bl04:#BCD5FA}
   html,body{margin:0;padding:0;background:#000}
-  #card{width:1200px;height:1200px;position:relative;overflow:hidden;box-sizing:border-box;padding:70px;display:flex;flex-direction:column;align-items:center;font-family:var(--head);color:#fff}
-  #card .bg-photo{position:absolute;inset:0;background:url('assets/calendar/BGAssets/majorevent2-bg-blurred.jpg') center 32%/cover;filter:saturate(.8)}
+  #card{width:1200px;height:1200px;position:relative;overflow:hidden;box-sizing:border-box;padding:70px;display:flex;flex-direction:column;align-items:center;font-family:var(--eu-body);color:#fff}
+  #card .bg-photo{position:absolute;inset:0;background:url('assets/calendar/BGAssets/majorevent2-bg-blurred.jpg') center 32%/cover;filter:saturate(.9)}
   /* brand blue gradient (navy -> blue) over the photo */
-  #card .bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,20,79,.96) 0%,rgba(9,20,79,.93) 45%,rgba(8,75,166,.90) 100%)}
+  #card .bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,34,94,.80) 0%,rgba(5,34,94,.74) 45%,rgba(0,45,106,.66) 100%)}
   #card .fx{position:absolute;inset:0;width:1200px;height:1200px;z-index:1;pointer-events:none}
   #card .content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center}
   #card .logo{height:116px;display:block;margin-top:22px}
-  #card .kicker{margin-top:18px;font-weight:800;font-size:32px;letter-spacing:.26em;text-transform:uppercase;color:#fff}
-  #card .panel{width:100%;box-sizing:border-box;border-radius:22px;text-align:center;background:linear-gradient(180deg,#09144F 0%,#0b2a78 100%);border:2px solid rgba(156,196,255,.55);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  #card .kicker{margin-top:18px;font-weight:700;font-size:32px;letter-spacing:.26em;text-transform:uppercase;color:#fff}
+  #card .panel{width:100%;box-sizing:border-box;border-radius:20px;text-align:center;background:linear-gradient(180deg,var(--bl14) 0%,var(--bl13) 100%);border:2px solid var(--bl08);box-shadow:0 12px 28px rgba(0,0,0,.3)}
   #card .headline{margin-top:20px;padding:20px 20px 22px}
-  #card .headline h1{margin:0;font-weight:800;font-size:80px;line-height:1.04;text-transform:uppercase;color:#fff}
-  #card .headline h1 .acc{background:linear-gradient(90deg,var(--orange),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  #card .headline h1{margin:0;font-family:var(--head);font-weight:800;font-size:80px;line-height:1.04;text-transform:uppercase;color:#fff}
+  #card .headline h1 .acc{color:var(--gold)}
   #card .reason{margin:10px 0 0;font-weight:700;font-size:32px;color:#fff}
   #card .dates{margin-top:22px;padding:20px 24px 26px}
   #card .dates .row{display:flex;align-items:center;justify-content:center;gap:20px;font-weight:800;color:#fff;line-height:1.12}
   #card .dates .row .ic{flex:none;color:var(--grey2)}
-  #card .dates .closed{font-size:70px}
+  #card .dates .closed{font-size:70px;font-family:var(--head)}
   #card .dates .closed .ic{width:58px;height:58px}
   #card .dates .sub{margin-top:6px;font-size:30px;font-weight:700;color:#fff}
   /* reopen = a brand-orange gradient "pill" (the guide's orange gradient), navy text */
   #card .dates .lastopen{margin-top:2px;color:var(--grey2)}
-  #card .dates .reopen{margin:18px auto 0;width:max-content;max-width:100%;box-sizing:border-box;padding:12px 38px;border-radius:999px;background:linear-gradient(90deg,var(--orange),var(--gold));color:var(--navy);font-size:44px;gap:16px;box-shadow:0 10px 26px rgba(246,99,0,.35)}
-  #card .dates .reopen .ic{width:42px;height:42px;color:var(--navy)}
+  #card .dates .reopen{margin:18px auto 0;width:max-content;max-width:100%;box-sizing:border-box;padding:12px 38px;border-radius:999px;background:var(--gold);color:#000;font-size:44px;font-weight:800;gap:16px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  #card .dates .reopen .ic{width:42px;height:42px;color:#000}
   #card .thanks{margin-top:24px;font-weight:800;font-size:38px;line-height:1.22;text-align:center;color:#fff}
   #card .where{margin-top:16px;font-size:24px;font-weight:600;color:var(--grey1);text-align:center;background:var(--navy);padding:8px 26px;border-radius:999px}
 </style>
@@ -105,15 +105,15 @@
   defs.innerHTML = `
     <radialGradient id="flake"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <radialGradient id="bokO"><stop offset="0" stop-color="#FA9D28" stop-opacity=".55"/><stop offset="1" stop-color="#FA9D28" stop-opacity="0"/></radialGradient>
-    <radialGradient id="bokB"><stop offset="0" stop-color="#4C8DFF" stop-opacity=".6"/><stop offset="1" stop-color="#4C8DFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bokB"><stop offset="0" stop-color="#4D86E5" stop-opacity=".6"/><stop offset="1" stop-color="#4D86E5" stop-opacity="0"/></radialGradient>
     <radialGradient id="g0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".45"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
     <radialGradient id="g1"><stop offset="0" stop-color="#FA9D28" stop-opacity=".95"/><stop offset=".35" stop-color="#FA9D28" stop-opacity=".45"/><stop offset="1" stop-color="#FA9D28" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g2"><stop offset="0" stop-color="#9CC4FF" stop-opacity=".95"/><stop offset=".35" stop-color="#9CC4FF" stop-opacity=".45"/><stop offset="1" stop-color="#9CC4FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2"><stop offset="0" stop-color="#A2C2F5" stop-opacity=".95"/><stop offset=".35" stop-color="#A2C2F5" stop-opacity=".45"/><stop offset="1" stop-color="#A2C2F5" stop-opacity="0"/></radialGradient>
     <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>`;
 
   // Soft bokeh glows (orange + blue) in the margins.
   [[90, 330, 150, 'bokB'], [1130, 560, 190, 'bokO'], [60, 880, 170, 'bokO'], [1150, 980, 160, 'bokB'], [1100, 150, 130, 'bokB'], [140, 130, 120, 'bokO']]
-    .forEach(([x, y, r, g]) => el('circle', { cx: x, cy: y, r, fill: `url(#${g})` }));
+    .forEach(([x, y, r, g]) => el('circle', { cx: x, cy: y, r, fill: `url(#${g})`, opacity: .6 }));
 
   // Circuit-trace snowflake: six arms, each a trace with nodes and 45-degree branches, ring nodes at the tips, hex ring.
   function circuitFlake(cx, cy, R, rot, op) {
@@ -137,17 +137,17 @@
     // hexagon ring
     const hp = []; for (let a = 0; a < 6; a++) { const t = a * 60 * Math.PI / 180; hp.push(`${(Math.cos(t) * R * 0.5).toFixed(1)},${(Math.sin(t) * R * 0.5).toFixed(1)}`); }
     const draw = (parent, glowing) => {
-      lines.forEach(([a, b, c, d]) => el('line', { x1: a, y1: b, x2: c, y2: d, stroke: '#9CC4FF', 'stroke-width': glowing ? 6 : 2.6, 'stroke-linecap': 'round' }, parent));
-      el('polygon', { points: hp.join(' '), fill: 'none', stroke: '#9CC4FF', 'stroke-width': glowing ? 6 : 2.6 }, parent);
-      nodes.forEach(([x, y, r], i) => el('circle', { cx: x, cy: y, r: glowing ? r + 2 : r, fill: r > 8 ? 'none' : '#CFE2FF', stroke: '#CFE2FF', 'stroke-width': r > 8 ? 3 : 0 }, parent));
+      lines.forEach(([a, b, c, d]) => el('line', { x1: a, y1: b, x2: c, y2: d, stroke: '#A2C2F5', 'stroke-width': glowing ? 6 : 2.6, 'stroke-linecap': 'round' }, parent));
+      el('polygon', { points: hp.join(' '), fill: 'none', stroke: '#A2C2F5', 'stroke-width': glowing ? 6 : 2.6 }, parent);
+      nodes.forEach(([x, y, r], i) => el('circle', { cx: x, cy: y, r: glowing ? r + 2 : r, fill: r > 8 ? 'none' : '#BCD5FA', stroke: '#BCD5FA', 'stroke-width': r > 8 ? 3 : 0 }, parent));
     };
-    const glowG = el('g', { filter: 'url(#glow)', opacity: .8 }, g); draw(glowG, true);
+    const glowG = el('g', { filter: 'url(#glow)', opacity: .35 }, g); draw(glowG, true);
     const crisp = el('g', {}, g); draw(crisp, false);
   }
-  circuitFlake(1130, 150, 300, 8, .55);    // top-right, cropped by the card edge
-  circuitFlake(40, 1010, 330, 22, .5);     // bottom-left, cropped
-  circuitFlake(1150, 930, 130, 0, .5);     // small, lower right
-  circuitFlake(80, 560, 95, 30, .45);      // small, left middle
+  circuitFlake(1130, 150, 300, 8, .26);    // top-right, cropped by the card edge
+  circuitFlake(40, 1010, 330, 22, .24);     // bottom-left, cropped
+  circuitFlake(1150, 930, 130, 0, .24);     // small, lower right
+  circuitFlake(80, 560, 95, 30, .22);      // small, left middle
 
   // Snow: soft dots, kept out of the lines of text that sit on the photo.
   const cardBox = document.getElementById('card').getBoundingClientRect();
@@ -155,11 +155,11 @@
   for (let i = 0; i < 170; i++) {
     const x = rnd() * 1200, y = rnd() * 1200, r = 2 + rnd() * rnd() * 11;
     if (keepOut.some(k => x + r * 1.6 > k.l && x - r * 1.6 < k.r && y + r * 1.6 > k.t && y - r * 1.6 < k.b)) continue;
-    el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: (r * 1.6).toFixed(1), fill: 'url(#flake)', opacity: (0.35 + rnd() * 0.55).toFixed(2) });
+    el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: (r * 1.6).toFixed(1), fill: 'url(#flake)', opacity: (0.2 + rnd() * 0.3).toFixed(2) });
   }
 
   // String lights across the top (white / brand gold / ice blue), kept clear of the logo.
-  const cols = ['#FFFFFF', '#FA9D28', '#9CC4FF'];
+  const cols = ['#E8E8E8', '#FA9D28', '#A2C2F5'];
   const swag = (x0, x1, y0, sag, n) => {
     const my = y0 + sag * 2;
     el('path', { d: `M${x0},${y0} Q${(x0 + x1) / 2},${my} ${x1},${y0}`, fill: 'none', stroke: '#1b2a63', 'stroke-width': 3 });
@@ -167,7 +167,7 @@
       const t = i / n, x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * ((x0 + x1) / 2) + t * t * x1;
       const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y0;
       const k = (i + (x0 > 300 ? 1 : 0)) % 3;
-      el('circle', { cx: x.toFixed(1), cy: (y + 12).toFixed(1), r: 26, fill: `url(#g${k})` });
+      el('circle', { cx: x.toFixed(1), cy: (y + 12).toFixed(1), r: 18, opacity: .55, fill: `url(#g${k})` });
       el('ellipse', { cx: x.toFixed(1), cy: (y + 11).toFixed(1), rx: 6, ry: 9, fill: cols[k] });
       el('rect', { x: (x - 3).toFixed(1), y: (y - 1).toFixed(1), width: 6, height: 5, fill: '#1b2a63' });
     }
