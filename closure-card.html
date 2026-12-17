@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Holiday closure social card: screenshot capture (not a site page)</title>
+<!-- Not linked from the site nav or sitemap. One-off 1200x1200 social/email graphic announcing the
+     2026-27 holiday + CES closure (Dec 24 - Jan 9, reopening Jan 12). Self-contained: the copy is in
+     the CONFIG block below so a future closure only needs those fields changed.
+     Capture: open this URL at a 1200x1200 viewport and screenshot #card.
+     Design: same Newegg dark-navy panel system as event-card.html's Power Up For Good card (one navy,
+     orange only on a single accent word + the dates' icon, light-gray icons). Holiday feel comes from
+     snow and a string of warm lights, both sitting BEHIND the opaque panels so no effect touches text
+     (rule 2). No hazard stripes (rule 16). -->
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/style.css?v=120">
+<style>
+  html,body{margin:0;padding:0;background:#000}
+  #card{width:1200px;height:1200px;position:relative;overflow:hidden;box-sizing:border-box;padding:70px;display:flex;flex-direction:column;align-items:center;font-family:var(--eu-body);color:#fff}
+  #card .bg-photo{position:absolute;inset:0;background:url('assets/calendar/BGAssets/majorevent2-bg-blurred.jpg') center 32%/cover;filter:saturate(.8)}
+  #card .bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,18,32,.84) 0%,rgba(18,18,22,.88) 45%,rgba(18,18,18,.93) 100%)}
+  #card .snow{position:absolute;inset:0;z-index:1;pointer-events:none}
+  #card .lights{position:absolute;left:0;top:0;width:1200px;height:150px;z-index:1;pointer-events:none}
+  #card .content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center}
+  #card .logo{height:112px;display:block;margin-top:34px}
+  #card .kicker{margin-top:22px;font-family:var(--head);font-weight:800;font-size:34px;letter-spacing:.24em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+  #card .panel{width:100%;box-sizing:border-box;background:#0b1630;border:1px solid rgba(120,150,210,.35);border-radius:20px;text-align:center}
+  #card .headline{margin-top:20px;padding:22px 20px 24px}
+  #card .headline h1{margin:0;font-family:var(--head);font-weight:800;font-size:82px;line-height:1.04;text-transform:uppercase;color:#fff;text-shadow:1px 1px 0 #2b2b30,2px 2px 0 #26262b,3px 3px 0 #212126,4px 4px 0 #1c1c21,5px 5px 0 #17171c,6px 6px 0 #101014,0 14px 20px rgba(0,0,0,.65)}
+  #card .headline h1 .acc{color:var(--ne-orange)}
+  #card .reason{margin:10px 0 0;font-family:var(--head);font-weight:700;font-size:34px;color:#fff}
+  #card .dates{margin-top:22px;padding:22px 24px 26px}
+  #card .dates .row{display:flex;align-items:center;justify-content:center;gap:20px;font-family:var(--eu-body);font-weight:800;color:#fff;line-height:1.12}
+  #card .dates .row .ic{flex:none;color:#E0E0E0}
+  #card .dates .closed{font-size:66px}
+  #card .dates .closed .ic{width:58px;height:58px}
+  #card .dates .reopen{margin-top:12px;font-size:48px}
+  #card .dates .reopen .ic{width:46px;height:46px;color:var(--ne-orange)}
+  #card .dates .sub{margin-top:8px;font-size:34px;font-weight:700;color:#fff}
+  #card .thanks{margin-top:30px;font-family:var(--eu-body);font-weight:800;font-size:42px;line-height:1.2;text-align:center;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+  #card .where{margin-top:24px;font-size:26px;font-weight:600;color:#C4C4C4;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+</style>
+</head>
+<body>
+<div id="card">
+  <div class="bg-photo" aria-hidden="true"></div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+  <svg class="snow" id="snow" viewBox="0 0 1200 1200" aria-hidden="true"></svg>
+  <svg class="lights" id="lights" viewBox="0 0 1200 150" aria-hidden="true"></svg>
+  <div class="content">
+    <img class="logo" src="assets/img/newegg-gamerzone-clean.png" alt="Newegg Gamer Zone">
+    <div class="kicker" id="kicker"></div>
+    <div class="panel headline"><h1 id="title"></h1><p class="reason" id="reason"></p></div>
+    <div class="panel dates">
+      <div class="row closed"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 011 1v1h8V3a1 1 0 112 0v1h1a3 3 0 013 3v12a3 3 0 01-3 3H5a3 3 0 01-3-3V7a3 3 0 013-3h1V3a1 1 0 011-1zM4 10v9a1 1 0 001 1h14a1 1 0 001-1v-9H4z" fill="currentColor"/></svg><span id="closedRange"></span></div>
+      <div class="sub" id="closedLabel"></div>
+      <div class="row reopen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7zm0 4a3 3 0 100 6 3 3 0 000-6z" fill="currentColor" style="display:none"/><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5v5.2l3.6 2.1-.9 1.5L11 13V7h2z" fill="currentColor"/></svg><span id="reopen"></span></div>
+    </div>
+    <div class="thanks" id="thanks"></div>
+    <div class="where" id="where"></div>
+  </div>
+</div>
+<script>
+  // ---- Copy / config: everything on the card comes from here ----
+  const CONFIG = {
+    kicker: 'Happy Holidays',
+    title: ['Closed for the', '<span class="acc">Holidays</span>'],
+    reason: 'Holiday season + CES',
+    closedRange: 'Dec 24 \u2013 Jan 9',
+    closedLabel: 'The Zone will be closed',
+    reopen: 'Reopening Tue, Jan 12',
+    thanks: 'Thank you for playing with us!<br>See you in the new year.',
+    where: 'Newegg Gamer Zone \u00B7 Diamond Bar, CA 91765'
+  };
+  document.getElementById('kicker').textContent = CONFIG.kicker;
+  document.getElementById('title').innerHTML = CONFIG.title.join('<br>');
+  document.getElementById('reason').textContent = CONFIG.reason;
+  document.getElementById('closedRange').textContent = CONFIG.closedRange;
+  document.getElementById('closedLabel').textContent = CONFIG.closedLabel;
+  document.getElementById('reopen').textContent = CONFIG.reopen;
+  document.getElementById('thanks').innerHTML = CONFIG.thanks;
+  document.getElementById('where').textContent = CONFIG.where;
+
+  // Seeded PRNG so every capture is identical.
+  let seed = 1226;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // Snow: soft white dots, behind the opaque panels. Denser near the edges/top so it frames the card.
+  const NS = 'http://www.w3.org/2000/svg';
+  const snow = document.getElementById('snow');
+  const defs = document.createElementNS(NS, 'defs');
+  defs.innerHTML = '<radialGradient id="flake"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>';
+  snow.appendChild(defs);
+  // Keep snow out of any text that sits directly on the photo (not inside a panel) so no flake ever lands under a glyph (rule 2).
+  const cardBox = document.getElementById('card').getBoundingClientRect();
+  const keepOut = ['kicker', 'thanks', 'where'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return { l: r.left - cardBox.left - 30, r: r.right - cardBox.left + 30, t: r.top - cardBox.top - 24, b: r.bottom - cardBox.top + 24 }; });
+  for (let i = 0; i < 160; i++) {
+    const x = rnd() * 1200, y = rnd() * 1200, r = 2 + rnd() * rnd() * 11;
+    if (keepOut.some(k => x + r * 1.6 > k.l && x - r * 1.6 < k.r && y + r * 1.6 > k.t && y - r * 1.6 < k.b)) continue;
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', (r * 1.6).toFixed(1));
+    c.setAttribute('fill', 'url(#flake)'); c.setAttribute('opacity', (0.35 + rnd() * 0.55).toFixed(2));
+    snow.appendChild(c);
+  }
+
+  // String lights: two drooping swags across the top, bulbs in white / orange / ice blue, each with a soft glow.
+  const lights = document.getElementById('lights');
+  const wire = (d) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#2a2f3d'); p.setAttribute('stroke-width', '3'); lights.appendChild(p); };
+  const gl = document.createElementNS(NS, 'defs');
+  gl.innerHTML = ['#FFFFFF', '#FA9D28', '#9CC4FF'].map((c, i) => `<radialGradient id="g${i}"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset=".35" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('');
+  lights.appendChild(gl);
+  const cols = ['#FFFFFF', '#FA9D28', '#9CC4FF'];
+  const swag = (x0, x1, y0, sag, n) => {
+    wire(`M${x0},${y0} Q${(x0 + x1) / 2},${y0 + sag * 2} ${x1},${y0}`);
+    for (let i = 1; i < n; i++) {
+      const t = i / n, x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * ((x0 + x1) / 2) + t * t * x1;
+      const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + sag * 2) + t * t * y0;
+      const k = (i + (x0 > 300 ? 1 : 0)) % 3;
+      const g = document.createElementNS(NS, 'circle'); g.setAttribute('cx', x.toFixed(1)); g.setAttribute('cy', (y + 12).toFixed(1)); g.setAttribute('r', 26); g.setAttribute('fill', `url(#g${k})`); lights.appendChild(g);
+      const b = document.createElementNS(NS, 'ellipse'); b.setAttribute('cx', x.toFixed(1)); b.setAttribute('cy', (y + 11).toFixed(1)); b.setAttribute('rx', 6); b.setAttribute('ry', 9); b.setAttribute('fill', cols[k]); lights.appendChild(b);
+      const cap = document.createElementNS(NS, 'rect'); cap.setAttribute('x', (x - 3).toFixed(1)); cap.setAttribute('y', (y - 1).toFixed(1)); cap.setAttribute('width', 6); cap.setAttribute('height', 5); cap.setAttribute('fill', '#2a2f3d'); lights.appendChild(cap);
+    }
+  };
+  swag(-20, 620, 8, 22, 12);
+  swag(580, 1220, 8, 22, 12);
+</script>
+</body>
+</html>
