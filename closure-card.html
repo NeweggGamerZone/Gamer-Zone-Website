@@ -95,85 +95,35 @@
   document.getElementById('thanks').innerHTML = CONFIG.thanks;
   document.getElementById('where').textContent = CONFIG.where;
 
+  // Restrained winter motif: two large thin-line geometric snowflakes cropped by the card edges,
+  // plus a sparse scatter of small crisp snow dots. No glows, bokeh or string lights.
   let seed = 1226;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const NS = 'http://www.w3.org/2000/svg';
   const fx = document.getElementById('fx');
   const el = (n, a, p = fx) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
-
-  const defs = el('defs', {});
-  defs.innerHTML = `
-    <radialGradient id="flake"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <radialGradient id="bokO"><stop offset="0" stop-color="#FA9D28" stop-opacity=".55"/><stop offset="1" stop-color="#FA9D28" stop-opacity="0"/></radialGradient>
-    <radialGradient id="bokB"><stop offset="0" stop-color="#4D86E5" stop-opacity=".6"/><stop offset="1" stop-color="#4D86E5" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".45"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g1"><stop offset="0" stop-color="#FA9D28" stop-opacity=".95"/><stop offset=".35" stop-color="#FA9D28" stop-opacity=".45"/><stop offset="1" stop-color="#FA9D28" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g2"><stop offset="0" stop-color="#A2C2F5" stop-opacity=".95"/><stop offset=".35" stop-color="#A2C2F5" stop-opacity=".45"/><stop offset="1" stop-color="#A2C2F5" stop-opacity="0"/></radialGradient>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>`;
-
-  // Soft bokeh glows (orange + blue) in the margins.
-  [[90, 330, 150, 'bokB'], [1130, 560, 190, 'bokO'], [60, 880, 170, 'bokO'], [1150, 980, 160, 'bokB'], [1100, 150, 130, 'bokB'], [140, 130, 120, 'bokO']]
-    .forEach(([x, y, r, g]) => el('circle', { cx: x, cy: y, r, fill: `url(#${g})`, opacity: .6 }));
-
-  // Circuit-trace snowflake: six arms, each a trace with nodes and 45-degree branches, ring nodes at the tips, hex ring.
-  function circuitFlake(cx, cy, R, rot, op) {
-    const g = el('g', { transform: `translate(${cx} ${cy}) rotate(${rot})`, opacity: op });
-    const lines = [], nodes = [];
+  const ICE = '#BCD5FA'; // bl-04
+  function flake(cx, cy, R, rot, op) {
+    const g = el('g', { transform: `translate(${cx} ${cy}) rotate(${rot})`, opacity: op, fill: 'none', stroke: ICE, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
     for (let a = 0; a < 6; a++) {
-      const ang = a * 60 * Math.PI / 180, ux = Math.cos(ang), uy = Math.sin(ang);
-      const P = t => [ux * R * t, uy * R * t];
-      let [x0, y0] = P(0.12), [x1, y1] = P(1);
-      lines.push([x0, y0, x1, y1]);
-      [[0.38, 0.26], [0.62, 0.34], [0.82, 0.2]].forEach(([t, l]) => {
-        const [bx, by] = P(t);
-        [-1, 1].forEach(s => {
-          const ba = ang + s * Math.PI / 4, ex = bx + Math.cos(ba) * R * l, ey = by + Math.sin(ba) * R * l;
-          lines.push([bx, by, ex, ey]); nodes.push([ex, ey, 5]);
-        });
-        nodes.push([bx, by, 6]);
-      });
-      nodes.push([x1, y1, 11]);
+      const r = el('g', { transform: `rotate(${a * 60})` }, g);
+      el('line', { x1: R * .16, y1: 0, x2: R, y2: 0 }, r);                       // spine
+      el('path', { d: `M${R*.52},0 L${R*.6},${R*.06} L${R*.68},0 L${R*.6},${-R*.06} Z` }, r); // diamond
+      [[.74, .17], [.5, .12]].forEach(([t, l]) => el('path', { d: `M${R*(t+l*.7)},${-R*l*.7} L${R*t},0 L${R*(t+l*.7)},${R*l*.7}` }, r)); // chevrons
+      el('circle', { cx: R * 1.03, cy: 0, r: 3.5, fill: ICE, stroke: 'none' }, r);
     }
-    // hexagon ring
-    const hp = []; for (let a = 0; a < 6; a++) { const t = a * 60 * Math.PI / 180; hp.push(`${(Math.cos(t) * R * 0.5).toFixed(1)},${(Math.sin(t) * R * 0.5).toFixed(1)}`); }
-    const draw = (parent, glowing) => {
-      lines.forEach(([a, b, c, d]) => el('line', { x1: a, y1: b, x2: c, y2: d, stroke: '#A2C2F5', 'stroke-width': glowing ? 6 : 2.6, 'stroke-linecap': 'round' }, parent));
-      el('polygon', { points: hp.join(' '), fill: 'none', stroke: '#A2C2F5', 'stroke-width': glowing ? 6 : 2.6 }, parent);
-      nodes.forEach(([x, y, r], i) => el('circle', { cx: x, cy: y, r: glowing ? r + 2 : r, fill: r > 8 ? 'none' : '#BCD5FA', stroke: '#BCD5FA', 'stroke-width': r > 8 ? 3 : 0 }, parent));
-    };
-    const glowG = el('g', { filter: 'url(#glow)', opacity: .35 }, g); draw(glowG, true);
-    const crisp = el('g', {}, g); draw(crisp, false);
+    el('circle', { cx: 0, cy: 0, r: R * .1 }, g);
   }
-  circuitFlake(1130, 150, 300, 8, .26);    // top-right, cropped by the card edge
-  circuitFlake(40, 1010, 330, 22, .24);     // bottom-left, cropped
-  circuitFlake(1150, 930, 130, 0, .24);     // small, lower right
-  circuitFlake(80, 560, 95, 30, .22);      // small, left middle
+  flake(1185, 20, 300, 12, .24);
+  flake(15, 1185, 270, 28, .22);
 
-  // Snow: soft dots, kept out of the lines of text that sit on the photo.
   const cardBox = document.getElementById('card').getBoundingClientRect();
   const keepOut = ['kicker', 'thanks', 'where'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return { l: r.left - cardBox.left - 30, r: r.right - cardBox.left + 30, t: r.top - cardBox.top - 24, b: r.bottom - cardBox.top + 24 }; });
-  for (let i = 0; i < 170; i++) {
-    const x = rnd() * 1200, y = rnd() * 1200, r = 2 + rnd() * rnd() * 11;
-    if (keepOut.some(k => x + r * 1.6 > k.l && x - r * 1.6 < k.r && y + r * 1.6 > k.t && y - r * 1.6 < k.b)) continue;
-    el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: (r * 1.6).toFixed(1), fill: 'url(#flake)', opacity: (0.2 + rnd() * 0.3).toFixed(2) });
+  for (let i = 0; i < 60; i++) {
+    const x = rnd() * 1200, y = rnd() * 1200, r = 1.4 + rnd() * rnd() * 3.2;
+    if (keepOut.some(k => x + 8 > k.l && x - 8 < k.r && y + 8 > k.t && y - 8 < k.b)) continue;
+    el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(1), fill: '#fff', opacity: (0.14 + rnd() * 0.22).toFixed(2) });
   }
-
-  // String lights across the top (white / brand gold / ice blue), kept clear of the logo.
-  const cols = ['#E8E8E8', '#FA9D28', '#A2C2F5'];
-  const swag = (x0, x1, y0, sag, n) => {
-    const my = y0 + sag * 2;
-    el('path', { d: `M${x0},${y0} Q${(x0 + x1) / 2},${my} ${x1},${y0}`, fill: 'none', stroke: '#1b2a63', 'stroke-width': 3 });
-    for (let i = 1; i < n; i++) {
-      const t = i / n, x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * ((x0 + x1) / 2) + t * t * x1;
-      const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y0;
-      const k = (i + (x0 > 300 ? 1 : 0)) % 3;
-      el('circle', { cx: x.toFixed(1), cy: (y + 12).toFixed(1), r: 18, opacity: .55, fill: `url(#g${k})` });
-      el('ellipse', { cx: x.toFixed(1), cy: (y + 11).toFixed(1), rx: 6, ry: 9, fill: cols[k] });
-      el('rect', { x: (x - 3).toFixed(1), y: (y - 1).toFixed(1), width: 6, height: 5, fill: '#1b2a63' });
-    }
-  };
-  swag(-20, 620, 8, 22, 12);
-  swag(580, 1220, 8, 22, 12);
 </script>
 </body>
 </html>
