@@ -7,48 +7,56 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Holiday closure social card: screenshot capture (not a site page)</title>
 <!-- Not linked from the site nav or sitemap. One-off 1200x1200 social/email graphic announcing the
-     2026-27 holiday + CES closure (Dec 24 - Jan 9, reopening Jan 12). Self-contained: the copy is in
-     the CONFIG block below so a future closure only needs those fields changed.
-     Capture: open this URL at a 1200x1200 viewport and screenshot #card.
-     Design: same Newegg dark-navy panel system as event-card.html's Power Up For Good card (one navy,
-     orange only on a single accent word + the dates' icon, light-gray icons). Holiday feel comes from
-     snow and a string of warm lights, both sitting BEHIND the opaque panels so no effect touches text
-     (rule 2). No hazard stripes (rule 16). -->
+     2026-27 holiday + CES closure (Dec 24 - Jan 9, reopening Jan 12). Copy lives in CONFIG below.
+     Capture: open at a 1200x1200 viewport and screenshot #card.
+
+     Style follows the Newegg 2025 Style Guide (promotions.newegg.com/NeweggBrand/links/Newegg_StyleGuide_2025.pdf):
+       - palette: navy #09144F, blue #084BA6, orange-gold #FA9D28, orange #F66300 (+ light grey #D1D1D1-#E8E8E8)
+       - gradients: blue #09144F -> #084BA6, orange #F66300 -> #FA9D28 (the guide specifies 90deg; used as the
+         background/accent reference rather than flat color)
+       - type: Montserrat for brand use (Open Sans is the guide's secondary face; not used here)
+       - "sense of technology, future, innovation... connectivity": the holiday flourish is a circuit-trace snowflake
+         (nodes + traces) rather than generic clip-art snow
+       - logo: untouched full-color/glow logo on dark, clear space around it, no holiday decoration on or touching it
+       - "Simple & clean": one headline, one dates block, one reopen pill; decoration sits in the margins.
+     Readability (rule 2): all flourishes (snow, circuit snowflakes, bokeh, lights) are drawn BEHIND the opaque
+     panels and kept out of the few lines of text that sit directly on the photo. No hazard stripes (rule 16). -->
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/style.css?v=120">
 <style>
+  :root{--navy:#09144F;--blue:#084BA6;--gold:#FA9D28;--orange:#F66300;--grey1:#D1D1D1;--grey2:#E8E8E8}
   html,body{margin:0;padding:0;background:#000}
-  #card{width:1200px;height:1200px;position:relative;overflow:hidden;box-sizing:border-box;padding:70px;display:flex;flex-direction:column;align-items:center;font-family:var(--eu-body);color:#fff}
+  #card{width:1200px;height:1200px;position:relative;overflow:hidden;box-sizing:border-box;padding:70px;display:flex;flex-direction:column;align-items:center;font-family:var(--head);color:#fff}
   #card .bg-photo{position:absolute;inset:0;background:url('assets/calendar/BGAssets/majorevent2-bg-blurred.jpg') center 32%/cover;filter:saturate(.8)}
-  #card .bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,18,32,.84) 0%,rgba(18,18,22,.88) 45%,rgba(18,18,18,.93) 100%)}
-  #card .snow{position:absolute;inset:0;z-index:1;pointer-events:none}
-  #card .lights{position:absolute;left:0;top:0;width:1200px;height:150px;z-index:1;pointer-events:none}
+  /* brand blue gradient (navy -> blue) over the photo */
+  #card .bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,20,79,.96) 0%,rgba(9,20,79,.93) 45%,rgba(8,75,166,.90) 100%)}
+  #card .fx{position:absolute;inset:0;width:1200px;height:1200px;z-index:1;pointer-events:none}
   #card .content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center}
-  #card .logo{height:112px;display:block;margin-top:34px}
-  #card .kicker{margin-top:22px;font-family:var(--head);font-weight:800;font-size:34px;letter-spacing:.24em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.9)}
-  #card .panel{width:100%;box-sizing:border-box;background:#0b1630;border:1px solid rgba(120,150,210,.35);border-radius:20px;text-align:center}
-  #card .headline{margin-top:20px;padding:22px 20px 24px}
-  #card .headline h1{margin:0;font-family:var(--head);font-weight:800;font-size:82px;line-height:1.04;text-transform:uppercase;color:#fff;text-shadow:1px 1px 0 #2b2b30,2px 2px 0 #26262b,3px 3px 0 #212126,4px 4px 0 #1c1c21,5px 5px 0 #17171c,6px 6px 0 #101014,0 14px 20px rgba(0,0,0,.65)}
-  #card .headline h1 .acc{color:var(--ne-orange)}
-  #card .reason{margin:10px 0 0;font-family:var(--head);font-weight:700;font-size:34px;color:#fff}
-  #card .dates{margin-top:22px;padding:22px 24px 26px}
-  #card .dates .row{display:flex;align-items:center;justify-content:center;gap:20px;font-family:var(--eu-body);font-weight:800;color:#fff;line-height:1.12}
-  #card .dates .row .ic{flex:none;color:#E0E0E0}
-  #card .dates .closed{font-size:66px}
+  #card .logo{height:132px;display:block;margin-top:30px}
+  #card .kicker{margin-top:18px;font-weight:800;font-size:32px;letter-spacing:.26em;text-transform:uppercase;color:#fff}
+  #card .panel{width:100%;box-sizing:border-box;border-radius:22px;text-align:center;background:linear-gradient(180deg,#09144F 0%,#0b2a78 100%);border:2px solid rgba(156,196,255,.55);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  #card .headline{margin-top:20px;padding:20px 20px 22px}
+  #card .headline h1{margin:0;font-weight:800;font-size:80px;line-height:1.04;text-transform:uppercase;color:#fff}
+  #card .headline h1 .acc{background:linear-gradient(90deg,var(--orange),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  #card .reason{margin:10px 0 0;font-weight:700;font-size:32px;color:#fff}
+  #card .dates{margin-top:22px;padding:20px 24px 26px}
+  #card .dates .row{display:flex;align-items:center;justify-content:center;gap:20px;font-weight:800;color:#fff;line-height:1.12}
+  #card .dates .row .ic{flex:none;color:var(--grey2)}
+  #card .dates .closed{font-size:70px}
   #card .dates .closed .ic{width:58px;height:58px}
-  #card .dates .reopen{margin-top:12px;font-size:48px}
-  #card .dates .reopen .ic{width:46px;height:46px;color:var(--ne-orange)}
-  #card .dates .sub{margin-top:8px;font-size:34px;font-weight:700;color:#fff}
-  #card .thanks{margin-top:30px;font-family:var(--eu-body);font-weight:800;font-size:42px;line-height:1.2;text-align:center;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.9)}
-  #card .where{margin-top:24px;font-size:26px;font-weight:600;color:#C4C4C4;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+  #card .dates .sub{margin-top:6px;font-size:30px;font-weight:700;color:#fff}
+  /* reopen = a brand-orange gradient "pill" (the guide's orange gradient), navy text */
+  #card .dates .reopen{margin:20px auto 0;width:max-content;max-width:100%;box-sizing:border-box;padding:12px 38px;border-radius:999px;background:linear-gradient(90deg,var(--orange),var(--gold));color:var(--navy);font-size:44px;gap:16px;box-shadow:0 10px 26px rgba(246,99,0,.35)}
+  #card .dates .reopen .ic{width:42px;height:42px;color:var(--navy)}
+  #card .thanks{margin-top:30px;font-weight:800;font-size:38px;line-height:1.22;text-align:center;color:#fff}
+  #card .where{margin-top:22px;font-size:24px;font-weight:600;color:var(--grey1);text-align:center;background:var(--navy);padding:8px 26px;border-radius:999px}
 </style>
 </head>
 <body>
 <div id="card">
   <div class="bg-photo" aria-hidden="true"></div>
   <div class="bg-scrim" aria-hidden="true"></div>
-  <svg class="snow" id="snow" viewBox="0 0 1200 1200" aria-hidden="true"></svg>
-  <svg class="lights" id="lights" viewBox="0 0 1200 150" aria-hidden="true"></svg>
+  <svg class="fx" id="fx" viewBox="0 0 1200 1200" aria-hidden="true"></svg>
   <div class="content">
     <img class="logo" src="assets/img/newegg-gamerzone-clean.png" alt="Newegg Gamer Zone">
     <div class="kicker" id="kicker"></div>
@@ -56,7 +64,7 @@
     <div class="panel dates">
       <div class="row closed"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 011 1v1h8V3a1 1 0 112 0v1h1a3 3 0 013 3v12a3 3 0 01-3 3H5a3 3 0 01-3-3V7a3 3 0 013-3h1V3a1 1 0 011-1zM4 10v9a1 1 0 001 1h14a1 1 0 001-1v-9H4z" fill="currentColor"/></svg><span id="closedRange"></span></div>
       <div class="sub" id="closedLabel"></div>
-      <div class="row reopen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7zm0 4a3 3 0 100 6 3 3 0 000-6z" fill="currentColor" style="display:none"/><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5v5.2l3.6 2.1-.9 1.5L11 13V7h2z" fill="currentColor"/></svg><span id="reopen"></span></div>
+      <div class="row reopen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5v5.2l3.6 2.1-.9 1.5L11 13V7h2z" fill="currentColor"/></svg><span id="reopen"></span></div>
     </div>
     <div class="thanks" id="thanks"></div>
     <div class="where" id="where"></div>
@@ -69,7 +77,7 @@
     title: ['Closed for the', '<span class="acc">Holidays</span>'],
     reason: 'Holiday season + CES',
     closedRange: 'Dec 24 \u2013 Jan 9',
-    closedLabel: 'The Zone will be closed',
+    closedLabel: 'Newegg Gamer Zone will be closed',
     reopen: 'Reopening Tue, Jan 12',
     thanks: 'Thank you for playing with us!<br>See you in the new year.',
     where: 'Newegg Gamer Zone \u00B7 Diamond Bar, CA 91765'
@@ -83,44 +91,81 @@
   document.getElementById('thanks').innerHTML = CONFIG.thanks;
   document.getElementById('where').textContent = CONFIG.where;
 
-  // Seeded PRNG so every capture is identical.
   let seed = 1226;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
-  // Snow: soft white dots, behind the opaque panels. Denser near the edges/top so it frames the card.
   const NS = 'http://www.w3.org/2000/svg';
-  const snow = document.getElementById('snow');
-  const defs = document.createElementNS(NS, 'defs');
-  defs.innerHTML = '<radialGradient id="flake"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>';
-  snow.appendChild(defs);
-  // Keep snow out of any text that sits directly on the photo (not inside a panel) so no flake ever lands under a glyph (rule 2).
+  const fx = document.getElementById('fx');
+  const el = (n, a, p = fx) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+
+  const defs = el('defs', {});
+  defs.innerHTML = `
+    <radialGradient id="flake"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bokO"><stop offset="0" stop-color="#FA9D28" stop-opacity=".55"/><stop offset="1" stop-color="#FA9D28" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bokB"><stop offset="0" stop-color="#4C8DFF" stop-opacity=".6"/><stop offset="1" stop-color="#4C8DFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".45"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g1"><stop offset="0" stop-color="#FA9D28" stop-opacity=".95"/><stop offset=".35" stop-color="#FA9D28" stop-opacity=".45"/><stop offset="1" stop-color="#FA9D28" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2"><stop offset="0" stop-color="#9CC4FF" stop-opacity=".95"/><stop offset=".35" stop-color="#9CC4FF" stop-opacity=".45"/><stop offset="1" stop-color="#9CC4FF" stop-opacity="0"/></radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>`;
+
+  // Soft bokeh glows (orange + blue) in the margins.
+  [[90, 330, 150, 'bokB'], [1130, 560, 190, 'bokO'], [60, 880, 170, 'bokO'], [1150, 980, 160, 'bokB'], [1100, 150, 130, 'bokB'], [140, 130, 120, 'bokO']]
+    .forEach(([x, y, r, g]) => el('circle', { cx: x, cy: y, r, fill: `url(#${g})` }));
+
+  // Circuit-trace snowflake: six arms, each a trace with nodes and 45-degree branches, ring nodes at the tips, hex ring.
+  function circuitFlake(cx, cy, R, rot, op) {
+    const g = el('g', { transform: `translate(${cx} ${cy}) rotate(${rot})`, opacity: op });
+    const lines = [], nodes = [];
+    for (let a = 0; a < 6; a++) {
+      const ang = a * 60 * Math.PI / 180, ux = Math.cos(ang), uy = Math.sin(ang);
+      const P = t => [ux * R * t, uy * R * t];
+      let [x0, y0] = P(0.12), [x1, y1] = P(1);
+      lines.push([x0, y0, x1, y1]);
+      [[0.38, 0.26], [0.62, 0.34], [0.82, 0.2]].forEach(([t, l]) => {
+        const [bx, by] = P(t);
+        [-1, 1].forEach(s => {
+          const ba = ang + s * Math.PI / 4, ex = bx + Math.cos(ba) * R * l, ey = by + Math.sin(ba) * R * l;
+          lines.push([bx, by, ex, ey]); nodes.push([ex, ey, 5]);
+        });
+        nodes.push([bx, by, 6]);
+      });
+      nodes.push([x1, y1, 11]);
+    }
+    // hexagon ring
+    const hp = []; for (let a = 0; a < 6; a++) { const t = a * 60 * Math.PI / 180; hp.push(`${(Math.cos(t) * R * 0.5).toFixed(1)},${(Math.sin(t) * R * 0.5).toFixed(1)}`); }
+    const draw = (parent, glowing) => {
+      lines.forEach(([a, b, c, d]) => el('line', { x1: a, y1: b, x2: c, y2: d, stroke: '#9CC4FF', 'stroke-width': glowing ? 6 : 2.6, 'stroke-linecap': 'round' }, parent));
+      el('polygon', { points: hp.join(' '), fill: 'none', stroke: '#9CC4FF', 'stroke-width': glowing ? 6 : 2.6 }, parent);
+      nodes.forEach(([x, y, r], i) => el('circle', { cx: x, cy: y, r: glowing ? r + 2 : r, fill: r > 8 ? 'none' : '#CFE2FF', stroke: '#CFE2FF', 'stroke-width': r > 8 ? 3 : 0 }, parent));
+    };
+    const glowG = el('g', { filter: 'url(#glow)', opacity: .8 }, g); draw(glowG, true);
+    const crisp = el('g', {}, g); draw(crisp, false);
+  }
+  circuitFlake(1130, 150, 300, 8, .55);    // top-right, cropped by the card edge
+  circuitFlake(40, 1010, 330, 22, .5);     // bottom-left, cropped
+  circuitFlake(1150, 930, 130, 0, .5);     // small, lower right
+  circuitFlake(80, 560, 95, 30, .45);      // small, left middle
+
+  // Snow: soft dots, kept out of the lines of text that sit on the photo.
   const cardBox = document.getElementById('card').getBoundingClientRect();
   const keepOut = ['kicker', 'thanks', 'where'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return { l: r.left - cardBox.left - 30, r: r.right - cardBox.left + 30, t: r.top - cardBox.top - 24, b: r.bottom - cardBox.top + 24 }; });
-  for (let i = 0; i < 160; i++) {
+  for (let i = 0; i < 170; i++) {
     const x = rnd() * 1200, y = rnd() * 1200, r = 2 + rnd() * rnd() * 11;
     if (keepOut.some(k => x + r * 1.6 > k.l && x - r * 1.6 < k.r && y + r * 1.6 > k.t && y - r * 1.6 < k.b)) continue;
-    const c = document.createElementNS(NS, 'circle');
-    c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', (r * 1.6).toFixed(1));
-    c.setAttribute('fill', 'url(#flake)'); c.setAttribute('opacity', (0.35 + rnd() * 0.55).toFixed(2));
-    snow.appendChild(c);
+    el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: (r * 1.6).toFixed(1), fill: 'url(#flake)', opacity: (0.35 + rnd() * 0.55).toFixed(2) });
   }
 
-  // String lights: two drooping swags across the top, bulbs in white / orange / ice blue, each with a soft glow.
-  const lights = document.getElementById('lights');
-  const wire = (d) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#2a2f3d'); p.setAttribute('stroke-width', '3'); lights.appendChild(p); };
-  const gl = document.createElementNS(NS, 'defs');
-  gl.innerHTML = ['#FFFFFF', '#FA9D28', '#9CC4FF'].map((c, i) => `<radialGradient id="g${i}"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset=".35" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('');
-  lights.appendChild(gl);
+  // String lights across the top (white / brand gold / ice blue), kept clear of the logo.
   const cols = ['#FFFFFF', '#FA9D28', '#9CC4FF'];
   const swag = (x0, x1, y0, sag, n) => {
-    wire(`M${x0},${y0} Q${(x0 + x1) / 2},${y0 + sag * 2} ${x1},${y0}`);
+    const my = y0 + sag * 2;
+    el('path', { d: `M${x0},${y0} Q${(x0 + x1) / 2},${my} ${x1},${y0}`, fill: 'none', stroke: '#1b2a63', 'stroke-width': 3 });
     for (let i = 1; i < n; i++) {
       const t = i / n, x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * ((x0 + x1) / 2) + t * t * x1;
-      const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + sag * 2) + t * t * y0;
+      const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y0;
       const k = (i + (x0 > 300 ? 1 : 0)) % 3;
-      const g = document.createElementNS(NS, 'circle'); g.setAttribute('cx', x.toFixed(1)); g.setAttribute('cy', (y + 12).toFixed(1)); g.setAttribute('r', 26); g.setAttribute('fill', `url(#g${k})`); lights.appendChild(g);
-      const b = document.createElementNS(NS, 'ellipse'); b.setAttribute('cx', x.toFixed(1)); b.setAttribute('cy', (y + 11).toFixed(1)); b.setAttribute('rx', 6); b.setAttribute('ry', 9); b.setAttribute('fill', cols[k]); lights.appendChild(b);
-      const cap = document.createElementNS(NS, 'rect'); cap.setAttribute('x', (x - 3).toFixed(1)); cap.setAttribute('y', (y - 1).toFixed(1)); cap.setAttribute('width', 6); cap.setAttribute('height', 5); cap.setAttribute('fill', '#2a2f3d'); lights.appendChild(cap);
+      el('circle', { cx: x.toFixed(1), cy: (y + 12).toFixed(1), r: 26, fill: `url(#g${k})` });
+      el('ellipse', { cx: x.toFixed(1), cy: (y + 11).toFixed(1), rx: 6, ry: 9, fill: cols[k] });
+      el('rect', { x: (x - 3).toFixed(1), y: (y - 1).toFixed(1), width: 6, height: 5, fill: '#1b2a63' });
     }
   };
   swag(-20, 620, 8, 22, 12);
