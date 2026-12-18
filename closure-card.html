@@ -27,9 +27,9 @@
   :root{--navy:#09144F;--blue:#084BA6;--gold:#FA9D28;--orange:#F66300;--grey1:#D1D1D1;--grey2:#E8E8E8;--bl13:#002D6A;--bl14:#05225E;--bl08:#4D86E5;--bl05:#A2C2F5;--bl04:#BCD5FA}
   html,body{margin:0;padding:0;background:#000}
   #card{width:1200px;height:1200px;position:relative;overflow:hidden;box-sizing:border-box;padding:70px;display:flex;flex-direction:column;align-items:center;font-family:var(--eu-body);color:#fff}
-  #card .bg-photo{position:absolute;inset:-24px;background:url('assets/calendar/BGAssets/majorevent2-bg-blurred.jpg') center 32%/cover;filter:blur(5px) saturate(1.25) brightness(.75)}
+  #card .bg-photo{position:absolute;inset:-24px;background:url('assets/calendar/BGAssets/majorevent2-bg-blurred.jpg') center 32%/cover;filter:blur(5px) saturate(1.1) brightness(.7)}
   /* brand blue gradient (navy -> blue) over the photo */
-  #card .bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,20,79,.62) 0%,rgba(5,34,94,.50) 50%,rgba(0,45,106,.46) 100%)}
+  #card .bg-scrim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.45) 100%),linear-gradient(180deg,rgba(9,20,79,.60) 0%,rgba(6,12,45,.62) 50%,rgba(0,0,0,.66) 100%)}
   #card .fx{position:absolute;inset:0;width:1200px;height:1200px;z-index:1;pointer-events:none}
   #card .content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center}
   #card .logo{height:140px;display:block;margin-top:20px}
