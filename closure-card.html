@@ -104,28 +104,29 @@
   const NS = 'http://www.w3.org/2000/svg';
   const fx = document.getElementById('fx');
   const el = (n, a, p = fx) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
-  const ICE = '#BCD5FA'; // bl-04
-  function flake(cx, cy, R, rot, op) {
-    const g = el('g', { transform: `translate(${cx} ${cy}) rotate(${rot})`, opacity: op, fill: 'none', stroke: ICE, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-    for (let a = 0; a < 6; a++) {
-      const r = el('g', { transform: `rotate(${a * 60})` }, g);
-      el('line', { x1: R * .16, y1: 0, x2: R, y2: 0 }, r);                       // spine
-      el('path', { d: `M${R*.52},0 L${R*.6},${R*.06} L${R*.68},0 L${R*.6},${-R*.06} Z` }, r); // diamond
-      [[.74, .17], [.5, .12]].forEach(([t, l]) => el('path', { d: `M${R*(t+l*.7)},${-R*l*.7} L${R*t},0 L${R*(t+l*.7)},${R*l*.7}` }, r)); // chevrons
-      el('circle', { cx: R * 1.03, cy: 0, r: 3.5, fill: ICE, stroke: 'none' }, r);
-    }
-    el('circle', { cx: 0, cy: 0, r: R * .1 }, g);
-  }
-  flake(1185, 20, 300, 12, .24);
-  flake(15, 1185, 270, 28, .22);
-
+  // Photographic snowfall: three depth layers. Far = many tiny, crisp-ish specks; mid = small soft
+  // flakes; near = a few large, heavily defocused flakes. No outlined/geometric snowflake shapes.
+  const defs = el('defs', {});
+  defs.innerHTML = `
+    <radialGradient id="sf"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".55" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <filter id="b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".6"/></filter>
+    <filter id="b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <filter id="b3" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>`;
   const cardBox = document.getElementById('card').getBoundingClientRect();
-  const keepOut = ['kicker', 'thanks1', 'thanks2'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return { l: r.left - cardBox.left - 30, r: r.right - cardBox.left + 30, t: r.top - cardBox.top - 24, b: r.bottom - cardBox.top + 24 }; });
-  for (let i = 0; i < 60; i++) {
-    const x = rnd() * 1200, y = rnd() * 1200, r = 1.4 + rnd() * rnd() * 3.2;
-    if (keepOut.some(k => x + 8 > k.l && x - 8 < k.r && y + 8 > k.t && y - 8 < k.b)) continue;
-    el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(1), fill: '#fff', opacity: (0.14 + rnd() * 0.22).toFixed(2) });
-  }
+  const keepOut = ['kicker', 'thanks1', 'thanks2'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return { l: r.left - cardBox.left - 24, r: r.right - cardBox.left + 24, t: r.top - cardBox.top - 18, b: r.bottom - cardBox.top + 18 }; });
+  const blocked = (x, y, r) => keepOut.some(k => x + r > k.l && x - r < k.r && y + r > k.t && y - r < k.b);
+  const layer = (n, rMin, rMax, opMin, opMax, filt, pad) => {
+    const g = el('g', { filter: `url(#${filt})` });
+    for (let i = 0; i < n; i++) {
+      const x = rnd() * 1200, y = rnd() * 1200, r = rMin + Math.pow(rnd(), 2) * (rMax - rMin);
+      if (blocked(x, y, r + pad)) continue;
+      // slight vertical stretch reads as falling motion
+      el('ellipse', { cx: x.toFixed(1), cy: y.toFixed(1), rx: r.toFixed(2), ry: (r * 1.15).toFixed(2), fill: 'url(#sf)', opacity: (opMin + rnd() * (opMax - opMin)).toFixed(2) }, g);
+    }
+  };
+  layer(260, 1.1, 2.4, .35, .75, 'b1', 6);   // far
+  layer(70, 2.6, 5, .35, .65, 'b2', 10);     // mid
+  layer(9, 12, 22, .16, .28, 'b3', 40);      // near, defocused
 </script>
 </body>
 </html>
