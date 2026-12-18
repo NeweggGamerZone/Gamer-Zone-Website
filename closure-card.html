@@ -27,14 +27,14 @@
   :root{--navy:#09144F;--blue:#084BA6;--gold:#FA9D28;--orange:#F66300;--grey1:#D1D1D1;--grey2:#E8E8E8;--bl13:#002D6A;--bl14:#05225E;--bl08:#4D86E5;--bl05:#A2C2F5;--bl04:#BCD5FA}
   html,body{margin:0;padding:0;background:#000}
   #card{width:1200px;height:1200px;position:relative;overflow:hidden;box-sizing:border-box;padding:70px;display:flex;flex-direction:column;align-items:center;font-family:var(--eu-body);color:#fff}
-  #card .bg-photo{position:absolute;inset:0;background:url('assets/calendar/BGAssets/majorevent2-bg-blurred.jpg') center 32%/cover;filter:saturate(.35) brightness(.8)}
+  #card .bg-photo{position:absolute;inset:-24px;background:url('assets/calendar/BGAssets/majorevent2-bg-blurred.jpg') center 32%/cover;filter:blur(5px) saturate(1.25) brightness(.75)}
   /* brand blue gradient (navy -> blue) over the photo */
-  #card .bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,18,.90) 0%,rgba(30,30,32,.86) 50%,rgba(38,38,38,.82) 100%)}
+  #card .bg-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,20,79,.62) 0%,rgba(5,34,94,.50) 50%,rgba(0,45,106,.46) 100%)}
   #card .fx{position:absolute;inset:0;width:1200px;height:1200px;z-index:1;pointer-events:none}
   #card .content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center}
   #card .logo{height:116px;display:block;margin-top:22px}
   #card .kicker{margin-top:18px;font-weight:700;font-size:32px;letter-spacing:.26em;text-transform:uppercase;color:#fff}
-  #card .panel{width:100%;box-sizing:border-box;border-radius:20px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.05) 45%,rgba(255,255,255,.09) 100%);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1.5px solid rgba(255,255,255,.26);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),0 14px 30px rgba(0,0,0,.35)}
+  #card .panel{width:100%;box-sizing:border-box;border-radius:20px;text-align:center;background:linear-gradient(160deg,rgba(16,97,205,.55) 0%,rgba(5,34,94,.78) 50%,rgba(8,75,166,.55) 100%);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1.5px solid rgba(162,194,245,.6);box-shadow:inset 0 1.5px 0 rgba(188,213,250,.55),inset 0 -1px 0 rgba(188,213,250,.18),0 14px 30px rgba(5,20,60,.45)}
   #card .headline{margin-top:20px;padding:20px 20px 22px}
   #card .headline h1{margin:0;font-family:var(--head);font-weight:800;font-size:80px;line-height:1.04;text-transform:uppercase;color:#fff}
   #card .headline h1 .acc{color:var(--gold)}
@@ -48,7 +48,7 @@
   /* reopen = a brand-orange gradient "pill" (the guide's orange gradient), navy text */
   #card .dates .reopen{margin:18px auto 0;width:max-content;max-width:100%;box-sizing:border-box;padding:12px 38px;border-radius:999px;background:var(--gold);color:#000;font-size:44px;font-weight:800;gap:16px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
   #card .dates .reopen .ic{width:42px;height:42px;color:#000}
-  #card .bottom{margin-top:14px;width:100%;display:grid;grid-template-columns:1fr 190px 1fr;align-items:center}
+  #card .bottom{margin-top:14px;width:100%;display:grid;grid-template-columns:1fr 230px 1fr;align-items:center}
   #card .thanks{font-weight:800;font-size:36px;line-height:1.22;color:#fff}
   #card .thanks.t1{text-align:right;padding-right:6px}
   #card .thanks.t2{text-align:left;padding-left:6px}
@@ -71,7 +71,7 @@
     </div>
     <div class="bottom">
       <div class="thanks t1" id="thanks1"></div>
-      <img class="bot" src="assets/calendar/LineupAssets/eggbot-holiday.png" alt="Eggbot in an elf outfit">
+      <img class="bot" src="assets/calendar/LineupAssets/eggbot-holiday.png" alt="Surprised Eggbot in an elf outfit">
       <div class="thanks t2" id="thanks2"></div>
     </div>
   </div>
@@ -104,7 +104,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const fx = document.getElementById('fx');
   const el = (n, a, p = fx) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
-  const ICE = '#E8E8E8'; // gy-03
+  const ICE = '#BCD5FA'; // bl-04
   function flake(cx, cy, R, rot, op) {
     const g = el('g', { transform: `translate(${cx} ${cy}) rotate(${rot})`, opacity: op, fill: 'none', stroke: ICE, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
     for (let a = 0; a < 6; a++) {
