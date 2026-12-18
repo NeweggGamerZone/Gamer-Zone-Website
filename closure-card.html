@@ -38,13 +38,14 @@
   #card .headline{margin-top:20px;padding:20px 20px 22px}
   #card .headline h1{margin:0;font-family:var(--head);font-weight:800;font-size:80px;line-height:1.04;text-transform:uppercase;color:#fff}
   #card .headline h1 .acc{color:var(--gold)}
-  #card .reason{margin:10px 0 0;font-weight:700;font-size:32px;color:#fff}
+  #card .reason{margin:12px 0 0;font-weight:600;font-size:30px;line-height:1.3;color:#fff}
   #card .dates{margin-top:22px;padding:20px 24px 26px}
   #card .dates .row{display:flex;align-items:center;justify-content:center;gap:20px;font-weight:800;color:#fff;line-height:1.12}
   #card .dates .row .ic{flex:none;color:var(--grey2)}
   #card .dates .closed{font-size:70px;font-family:var(--head)}
   #card .dates .closed .ic{width:58px;height:58px}
   #card .dates .sub{margin-top:6px;font-size:30px;font-weight:700;color:#fff}
+  #card .dates .sub.lead{margin:0 0 2px;font-size:32px;font-weight:600}
   /* reopen = a brand-orange gradient "pill" (the guide's orange gradient), navy text */
   #card .dates .reopen{margin:18px auto 0;width:max-content;max-width:100%;box-sizing:border-box;padding:12px 38px;border-radius:999px;background:var(--gold);color:#000;font-size:44px;font-weight:800;gap:16px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
   #card .dates .reopen .ic{width:42px;height:42px;color:#000}
@@ -65,8 +66,8 @@
     <div class="kicker" id="kicker"></div>
     <div class="panel headline"><h1 id="title"></h1><p class="reason" id="reason"></p></div>
     <div class="panel dates">
+      <div class="sub lead" id="closedLabel"></div>
       <div class="row closed"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1 1 0 011 1v1h8V3a1 1 0 112 0v1h1a3 3 0 013 3v12a3 3 0 01-3 3H5a3 3 0 01-3-3V7a3 3 0 013-3h1V3a1 1 0 011-1zM4 10v9a1 1 0 001 1h14a1 1 0 001-1v-9H4z" fill="currentColor"/></svg><span id="closedRange"></span></div>
-      <div class="sub" id="closedLabel"></div>
       <div class="row reopen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5v5.2l3.6 2.1-.9 1.5L11 13V7h2z" fill="currentColor"/></svg><span id="reopen"></span></div>
     </div>
     <div class="bottom">
@@ -81,16 +82,16 @@
   const CONFIG = {
     kicker: 'Happy Holidays',
     title: ['Closed for the', '<span class="acc">Holidays</span>'],
-    reason: 'Holiday season + CES',
+    reason: 'Newegg Gamer Zone is taking a break<br>for the holiday season and CES.',
     closedRange: 'Dec 24 \u2013 Jan 9',
-    closedLabel: 'Newegg Gamer Zone will be closed',
-    reopen: 'Reopening Tue, Jan 12',
+    closedLabel: 'We\u2019ll be closed',
+    reopen: 'Back Tuesday, Jan 12',
     thanks1: 'Thank you for<br>playing with us!',
     thanks2: 'See you in<br>the new year.',
   };
   document.getElementById('kicker').textContent = CONFIG.kicker;
   document.getElementById('title').innerHTML = CONFIG.title.join('<br>');
-  document.getElementById('reason').textContent = CONFIG.reason;
+  document.getElementById('reason').innerHTML = CONFIG.reason;
   document.getElementById('closedRange').textContent = CONFIG.closedRange;
   document.getElementById('closedLabel').textContent = CONFIG.closedLabel;
   document.getElementById('reopen').textContent = CONFIG.reopen;
